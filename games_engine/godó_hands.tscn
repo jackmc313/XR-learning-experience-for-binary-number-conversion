@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://ckjd0xa2a240p" path="res://addons/hand_pose_detector/poses/standard_pose_set.tres" id="9_x7nt5"]
 [ext_resource type="Script" uid="uid://8qemx50ogm7m" path="res://addons/hand_pose_detector/hand_pose_controller.gd" id="10_g5fh6"]
 [ext_resource type="Script" uid="uid://by434t17106ou" path="res://addons/hand_pose_detector/hand_pose_action.gd" id="11_cvdvv"]
+[ext_resource type="Script" uid="uid://ox8smfnahvcm" path="res://games_engine/xr_camera_3d.gd" id="12_5j38a"]
 [ext_resource type="Resource" uid="uid://dhbqusuodrl3r" path="res://addons/hand_pose_detector/poses/fist.tres" id="12_q0m23"]
 [ext_resource type="Script" uid="uid://cmyxeshkakwd8" path="res://addons/hand_pose_detector/hand_pose_action_map.gd" id="13_da44y"]
 [ext_resource type="PackedScene" uid="uid://pl71p2861rp8" path="res://addons/hand_pose_detector/hands/LeftHandHumanoid.gltf" id="14_180pi"]
@@ -281,7 +282,11 @@ auto_create = false
 visible = false
 scenes/global_mesh = SubResource("PackedScene_64m4s")
 
-[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=1474724976]
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=1474724976 node_paths=PackedStringArray("spawn_in_front")]
+script = ExtResource("12_5j38a")
+spawn_in_front = NodePath("MenuPosition")
+
+[node name="MenuPosition" type="Node3D" parent="XROrigin3D/XRCamera3D" unique_id=1690824790]
 
 [node name="start_passthrough" type="Node" parent="." unique_id=394152677]
 script = SubResource("GDScript_6uc5y")

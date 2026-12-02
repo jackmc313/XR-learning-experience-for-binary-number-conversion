@@ -17,6 +17,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 config/name="Games_engine_project"
 run/main_scene="uid://yy16rpwuvkb"
 config/features=PackedStringArray("4.7", "Mobile")
+config/icon="uid://yc1t54fvuixj"
 
 [audio]
 
@@ -34,15 +35,11 @@ settings/addon_root_folder="res://addons/debug_draw_3d"
 
 [editor_plugins]
 
-enabled=PackedStringArray()
+enabled=PackedStringArray("res://addons/godot-xr-tools/plugin.cfg")
 
 [global_group]
 
 finger_tip=""
-
-[gui]
-
-theme/custom_font="uid://cit1v1hi7n43q"
 
 [physics]
 
@@ -63,3 +60,5 @@ openxr/extensions/hand_tracking_controller_data_source=true
 shaders/enabled=true
 openxr/extensions/meta/passthrough=true
 openxr/extensions/meta/color_space/starting_color_space=2
+openxr/extensions/meta/hand_tracking_aim=true
+openxr/extensions/meta/hand_tracking_mesh=true
