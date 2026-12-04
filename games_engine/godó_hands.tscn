@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://ox8smfnahvcm" path="res://games_engine/xr_camera_3d.gd" id="12_5j38a"]
 [ext_resource type="Resource" uid="uid://dhbqusuodrl3r" path="res://addons/hand_pose_detector/poses/fist.tres" id="12_q0m23"]
 [ext_resource type="Script" uid="uid://cmyxeshkakwd8" path="res://addons/hand_pose_detector/hand_pose_action_map.gd" id="13_da44y"]
+[ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="13_u17e5"]
+[ext_resource type="PackedScene" uid="uid://7w25lwfk61ab" path="res://games_engine/main_menu.tscn" id="14_063al"]
 [ext_resource type="PackedScene" uid="uid://pl71p2861rp8" path="res://addons/hand_pose_detector/hands/LeftHandHumanoid.gltf" id="14_180pi"]
 [ext_resource type="PackedScene" uid="uid://bnf6crykenhd2" path="res://addons/hand_pose_detector/hands/RightHandHumanoid.gltf" id="16_n6pw6"]
 [ext_resource type="PackedScene" uid="uid://df5hynbooj1uj" path="res://addons/hand_pose_detector/hand_pose_detector.tscn" id="17_f4vkd"]
@@ -125,6 +127,23 @@ _bundled = {
 "variants": [SubResource("GDScript_88ywl"), 2],
 "version": 3
 }
+
+[sub_resource type="QuadMesh" id="QuadMesh_u17e5"]
+resource_local_to_scene = true
+size = Vector2(0.8, 0.65)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_063al"]
+viewport_path = NodePath("XROrigin3D/MenuPosition/Viewport2Din3D/Viewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_60gy2"]
+transparency = 1
+cull_mode = 2
+albedo_texture = SubResource("ViewportTexture_063al")
+texture_filter = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1j7fh"]
+resource_local_to_scene = true
+size = Vector3(0.8, 0.65, 0.02)
 
 [sub_resource type="GDScript" id="GDScript_6uc5y"]
 script/source = "extends Node
@@ -284,9 +303,32 @@ scenes/global_mesh = SubResource("PackedScene_64m4s")
 
 [node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=1474724976 node_paths=PackedStringArray("spawn_in_front")]
 script = ExtResource("12_5j38a")
-spawn_in_front = NodePath("MenuPosition")
+distance_in_front = -0.15
+spawn_in_front = NodePath("../MenuPosition")
 
-[node name="MenuPosition" type="Node3D" parent="XROrigin3D/XRCamera3D" unique_id=1690824790]
+[node name="MenuPosition" type="Node3D" parent="XROrigin3D" unique_id=1690824790]
+
+[node name="Viewport2Din3D" parent="XROrigin3D/MenuPosition" unique_id=979383672 instance=ExtResource("13_u17e5")]
+screen_size = Vector2(0.8, 0.65)
+scene = ExtResource("14_063al")
+viewport_size = Vector2(600, 500)
+transparent = 1
+scene_properties_keys = PackedStringArray()
+
+[node name="Viewport" parent="XROrigin3D/MenuPosition/Viewport2Din3D" index="0"]
+size = Vector2i(600, 500)
+
+[node name="Screen" parent="XROrigin3D/MenuPosition/Viewport2Din3D" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.8058425)
+mesh = SubResource("QuadMesh_u17e5")
+surface_material_override/0 = SubResource("StandardMaterial3D_60gy2")
+
+[node name="StaticBody3D" parent="XROrigin3D/MenuPosition/Viewport2Din3D" index="2"]
+screen_size = Vector2(0.8, 0.65)
+viewport_size = Vector2(600, 500)
+
+[node name="CollisionShape3D" parent="XROrigin3D/MenuPosition/Viewport2Din3D/StaticBody3D" index="0"]
+shape = SubResource("BoxShape3D_1j7fh")
 
 [node name="start_passthrough" type="Node" parent="." unique_id=394152677]
 script = SubResource("GDScript_6uc5y")
@@ -315,3 +357,4 @@ environment = SubResource("Environment_c4jos")
 
 [editable path="XROrigin3D/left/LeftHandHumanoid2"]
 [editable path="XROrigin3D/right/RightHandHumanoid2"]
+[editable path="XROrigin3D/MenuPosition/Viewport2Din3D"]

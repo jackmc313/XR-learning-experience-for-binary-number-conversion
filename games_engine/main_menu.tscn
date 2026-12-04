@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://7w25lwfk61ab"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u44x4"]
+bg_color = Color(0.094183855, 0.03662389, 0.4225535, 1)
+
+[node name="MainMenu" type="Control" unique_id=552029826]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1028114184]
+layout_mode = 0
+offset_right = 220.0
+offset_bottom = 82.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_u44x4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=452912630]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Title" type="Label" parent="Panel/VBoxContainer" unique_id=364206302]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Conversion Game"
+
+[node name="PracticeButton" type="Button" parent="Panel/VBoxContainer" unique_id=1519352978]
+layout_mode = 2
+
+[node name="ChallengeButton" type="Button" parent="Panel/VBoxContainer" unique_id=1470116910]
+layout_mode = 2
+
+[node name="HowToPlayButton" type="Button" parent="Panel/VBoxContainer" unique_id=892873455]
+layout_mode = 2

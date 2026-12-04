@@ -11,7 +11,7 @@ func center():
 	projected.y = 0
 	projected = projected.normalized()
 	var in_front = global_position + (projected * distance_in_front)
-	# in_front.y = y
+	in_front.y = 0.8
 	
 	
 	spawn_in_front.global_position = in_front
