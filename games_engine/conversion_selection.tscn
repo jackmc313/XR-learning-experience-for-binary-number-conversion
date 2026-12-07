@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://dmsmnjuwxao1b"]
+
+[ext_resource type="Script" uid="uid://dtlcuj5cw458u" path="res://games_engine/conversion_selection.gd" id="1_23et0"]
+
+[node name="ConversionSelection" type="Control" unique_id=495948409]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_23et0")
+
+[node name="Panel" type="Panel" parent="." unique_id=1450047653]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=48235517]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Panel/VBoxContainer" unique_id=1712468561]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Select a conversion type "
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="Panel/VBoxContainer" unique_id=1623881701]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="Panel/VBoxContainer/CenterContainer" unique_id=965772995]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 2
+
+[node name="BinaryToDecimal" type="Button" parent="Panel/VBoxContainer/CenterContainer/GridContainer" unique_id=1669231328]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+text = "Binary to Decimal"
+
+[node name="DecimalToBinary" type="Button" parent="Panel/VBoxContainer/CenterContainer/GridContainer" unique_id=718605039]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+text = "Decimal to Binary"
+
+[node name="BinaryToHex" type="Button" parent="Panel/VBoxContainer/CenterContainer/GridContainer" unique_id=1183337688]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+text = "Binary to Hex"
+
+[node name="HexToBinary" type="Button" parent="Panel/VBoxContainer/CenterContainer/GridContainer" unique_id=46625515]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+text = "Hex to Binary"
+
+[node name="DecimalToHex" type="Button" parent="Panel/VBoxContainer/CenterContainer/GridContainer" unique_id=1006993491]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+text = "Decimal to Hex"
+
+[node name="HexToDecimal" type="Button" parent="Panel/VBoxContainer/CenterContainer/GridContainer" unique_id=543608236]
+layout_mode = 2
+text = "Hex to Decimal"
+
+[node name="BackButton" type="Button" parent="Panel/VBoxContainer" unique_id=1352238757]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Back"
+
+[connection signal="pressed" from="Panel/VBoxContainer/CenterContainer/GridContainer/BinaryToDecimal" to="." method="_on_binary_to_decimal_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/CenterContainer/GridContainer/DecimalToBinary" to="." method="_on_decimal_to_binary_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/CenterContainer/GridContainer/BinaryToHex" to="." method="_on_binary_to_hex_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/CenterContainer/GridContainer/HexToBinary" to="." method="_on_hex_to_binary_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/CenterContainer/GridContainer/DecimalToHex" to="." method="_on_decimal_to_hex_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/CenterContainer/GridContainer/HexToDecimal" to="." method="_on_hex_to_decimal_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]

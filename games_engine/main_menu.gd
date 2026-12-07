@@ -1,16 +1,14 @@
 extends Control
 
 func _on_practice_button_pressed() -> void:
-	print("Practice selected")
-	# We'll load Conversion Selection here next.
+	get_tree().change_scene_to_file("res://games_engine/conversion_selection.tscn")
 
 func _on_challenge_button_pressed() -> void:
-	print("Challenge selected")
-	# We'll load Conversion Selection here next.
+	get_tree().change_scene_to_file("res://games_engine/conversion_selection.tscn")
 
 func _on_how_to_play_button_pressed() -> void:
 	print("How to Play selected")
-	# We'll load instructions here next.
+
 	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
