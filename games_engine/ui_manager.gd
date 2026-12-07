@@ -1,0 +1,42 @@
+extends Control
+
+@onready var main_menu = $MainMenu
+@onready var conversion_selection = $ConversionSelection
+
+func _ready() -> void:
+	show_main_menu()
+
+func show_main_menu() -> void:
+	conversion_selection.visible = false
+	main_menu.visible = true
+
+	set_main_menu_buttons_disabled(true)
+
+	await get_tree().create_timer(0.5).timeout
+
+	set_main_menu_buttons_disabled(false)
+
+
+func set_main_menu_buttons_disabled(value: bool) -> void:
+	for button in main_menu.get_node("Panel/VBoxContainer").get_children():
+		if button is Button:
+			button.disabled = value
+
+func show_conversion_selection() -> void:
+	main_menu.visible = false
+	conversion_selection.visible = true
+
+	set_conversion_buttons_disabled(true)
+
+	await get_tree().create_timer(0.5).timeout
+
+	set_conversion_buttons_disabled(false)
+
+
+func set_conversion_buttons_disabled(value: bool) -> void:
+	var grid = conversion_selection.get_node("Panel/VBoxContainer/CenterContainer/GridContainer")
+
+	for button in grid.get_children():
+		button.disabled = value
+
+	conversion_selection.get_node("Panel/VBoxContainer/BackButton").disabled = value

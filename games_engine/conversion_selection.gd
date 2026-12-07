@@ -27,4 +27,4 @@ func _on_hex_to_decimal_pressed() -> void:
 	print(selected_conversion)
 
 func _on_back_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://games_engine/main_menu.tscn")
+	get_parent().show_main_menu()

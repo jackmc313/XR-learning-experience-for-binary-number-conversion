@@ -1,10 +1,10 @@
 extends Control
 
 func _on_practice_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://games_engine/conversion_selection.tscn")
+	get_parent().show_conversion_selection()
 
 func _on_challenge_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://games_engine/conversion_selection.tscn")
+	get_parent().show_conversion_selection()
 
 func _on_how_to_play_button_pressed() -> void:
 	print("How to Play selected")
