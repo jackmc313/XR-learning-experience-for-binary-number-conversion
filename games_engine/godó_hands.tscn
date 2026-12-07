@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://e0tg3ajyvad4" path="res://games_engine/hand.gd" id="7_2sspw"]
 [ext_resource type="Script" uid="uid://muj58x3jqroj" path="res://addons/hand_pose_detector/hand_pose_detector.gd" id="8_osuj2"]
 [ext_resource type="Resource" uid="uid://ckjd0xa2a240p" path="res://addons/hand_pose_detector/poses/standard_pose_set.tres" id="9_x7nt5"]
+[ext_resource type="PackedScene" uid="uid://bjcxf427un2wp" path="res://addons/godot-xr-tools/player/poke/poke.tscn" id="10_063al"]
 [ext_resource type="Script" uid="uid://8qemx50ogm7m" path="res://addons/hand_pose_detector/hand_pose_controller.gd" id="10_g5fh6"]
 [ext_resource type="Script" uid="uid://by434t17106ou" path="res://addons/hand_pose_detector/hand_pose_action.gd" id="11_cvdvv"]
 [ext_resource type="Script" uid="uid://ox8smfnahvcm" path="res://games_engine/xr_camera_3d.gd" id="12_5j38a"]
@@ -128,20 +129,20 @@ _bundled = {
 "version": 3
 }
 
-[sub_resource type="QuadMesh" id="QuadMesh_u17e5"]
+[sub_resource type="QuadMesh" id="QuadMesh_60gy2"]
 resource_local_to_scene = true
 size = Vector2(0.8, 0.65)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_063al"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_1j7fh"]
 viewport_path = NodePath("XROrigin3D/MenuPosition/Viewport2Din3D/Viewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_60gy2"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_riuxy"]
 transparency = 1
 cull_mode = 2
-albedo_texture = SubResource("ViewportTexture_063al")
+albedo_texture = SubResource("ViewportTexture_1j7fh")
 texture_filter = 1
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_1j7fh"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_0ui71"]
 resource_local_to_scene = true
 size = Vector3(0.8, 0.65, 0.02)
 
@@ -281,6 +282,11 @@ transform = Transform3D(1, 2.2204441e-15, 0, 4.440892e-16, 1, 0, 0, -8.881784e-1
 transform = Transform3D(-3.7252903e-08, 0, 1, 2.9802322e-08, 1.0000002, 0, -1.0000005, -5.9604645e-08, -4.4703484e-08, 0.003736999, -0.010424666, 0.00012084842)
 shape = SubResource("CapsuleShape3D_ieg28")
 
+[node name="Poke" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D/tip5" unique_id=303314359 instance=ExtResource("10_063al")]
+radius = 0.01
+layer = 131073
+push_bodies = false
+
 [node name="HandPoseDetector" parent="XROrigin3D/right" unique_id=1275132854 instance=ExtResource("17_f4vkd")]
 hand_tracker_name = "/user/hand_tracker/right"
 hand_pose_set = ExtResource("9_x7nt5")
@@ -313,22 +319,23 @@ screen_size = Vector2(0.8, 0.65)
 scene = ExtResource("14_063al")
 viewport_size = Vector2(600, 500)
 transparent = 1
-scene_properties_keys = PackedStringArray()
+scene_properties_keys = PackedStringArray("main_menu.gd")
 
 [node name="Viewport" parent="XROrigin3D/MenuPosition/Viewport2Din3D" index="0"]
 size = Vector2i(600, 500)
 
 [node name="Screen" parent="XROrigin3D/MenuPosition/Viewport2Din3D" index="1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.8058425)
-mesh = SubResource("QuadMesh_u17e5")
-surface_material_override/0 = SubResource("StandardMaterial3D_60gy2")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.8)
+mesh = SubResource("QuadMesh_60gy2")
+surface_material_override/0 = SubResource("StandardMaterial3D_riuxy")
 
 [node name="StaticBody3D" parent="XROrigin3D/MenuPosition/Viewport2Din3D" index="2"]
 screen_size = Vector2(0.8, 0.65)
 viewport_size = Vector2(600, 500)
 
 [node name="CollisionShape3D" parent="XROrigin3D/MenuPosition/Viewport2Din3D/StaticBody3D" index="0"]
-shape = SubResource("BoxShape3D_1j7fh")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.8)
+shape = SubResource("BoxShape3D_0ui71")
 
 [node name="start_passthrough" type="Node" parent="." unique_id=394152677]
 script = SubResource("GDScript_6uc5y")

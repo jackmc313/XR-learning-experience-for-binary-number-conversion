@@ -1,6 +1,6 @@
 extends XRCamera3D
 
-@export var distance_in_front = 1.5
+@export var distance_in_front = 0.3
 
 @export var spawn_in_front:Node3D 
 

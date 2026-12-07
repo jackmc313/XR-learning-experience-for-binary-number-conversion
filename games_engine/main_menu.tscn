@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://7w25lwfk61ab"]
 
+[ext_resource type="Script" uid="uid://dsgtqv5v6b1m" path="res://games_engine/main_menu.gd" id="1_v4lcf"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u44x4"]
 bg_color = Color(0.094183855, 0.03662389, 0.4225535, 1)
 
@@ -10,11 +12,12 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_v4lcf")
 
 [node name="Panel" type="Panel" parent="." unique_id=1028114184]
 layout_mode = 0
 offset_right = 220.0
-offset_bottom = 82.0
+offset_bottom = 150.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_u44x4")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=452912630]
@@ -29,9 +32,19 @@ text = "Conversion Game"
 
 [node name="PracticeButton" type="Button" parent="Panel/VBoxContainer" unique_id=1519352978]
 layout_mode = 2
+action_mode = 0
+text = "Practice mode"
 
 [node name="ChallengeButton" type="Button" parent="Panel/VBoxContainer" unique_id=1470116910]
 layout_mode = 2
+action_mode = 0
+text = "Challenge mode"
 
 [node name="HowToPlayButton" type="Button" parent="Panel/VBoxContainer" unique_id=892873455]
 layout_mode = 2
+action_mode = 0
+text = "How to Play"
+
+[connection signal="pressed" from="Panel/VBoxContainer/PracticeButton" to="." method="_on_practice_button_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/ChallengeButton" to="." method="_on_challenge_button_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/HowToPlayButton" to="." method="_on_how_to_play_button_pressed"]
