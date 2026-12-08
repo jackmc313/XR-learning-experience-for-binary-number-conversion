@@ -16,7 +16,19 @@ size = Vector3(0.7, 0.15, 0.03)
 size = Vector3(0.12, 0.12, 0.04)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_grxrt"]
-size = Vector3(0.15, 0.15, 0.05)
+size = Vector3(0.12, 0.12, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3vtq2"]
+size = Vector3(0.32, 0.12, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3vtq2"]
+size = Vector3(0.32, 0.12, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mqwx1"]
+size = Vector3(0.3, 0.12, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mqwx1"]
+size = Vector3(0.3, 0.12, 0.05)
 
 [node name="ChallengeMode" type="Node3D" unique_id=342496385]
 script = ExtResource("1_l1nau")
@@ -303,6 +315,38 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
 text = "F"
 font_size = 15
 
+[node name="ClearButton" type="StaticBody3D" parent="QuestionBoard/Keypad" unique_id=885983835]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, -0.37, 0)
+script = ExtResource("1_twdyv")
+button_value = "CLEAR"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="QuestionBoard/Keypad/ClearButton" unique_id=1623376899]
+mesh = SubResource("BoxMesh_3vtq2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="QuestionBoard/Keypad/ClearButton" unique_id=866429930]
+shape = SubResource("BoxShape3D_3vtq2")
+
+[node name="Label3D" type="Label3D" parent="QuestionBoard/Keypad/ClearButton" unique_id=883134723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+text = "Clear"
+font_size = 15
+
+[node name="SubmitButton" type="StaticBody3D" parent="QuestionBoard/Keypad" unique_id=531379970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.225, -0.37, 0)
+script = ExtResource("1_twdyv")
+button_value = "SUBMIT"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="QuestionBoard/Keypad/SubmitButton" unique_id=1706219521]
+mesh = SubResource("BoxMesh_mqwx1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="QuestionBoard/Keypad/SubmitButton" unique_id=1652920540]
+shape = SubResource("BoxShape3D_mqwx1")
+
+[node name="Label3D" type="Label3D" parent="QuestionBoard/Keypad/SubmitButton" unique_id=895872276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+text = "Submit"
+font_size = 15
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=957060044]
 transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 1.7, 0)
 
@@ -322,3 +366,5 @@ transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49
 [connection signal="button_pressed" from="QuestionBoard/Keypad/Buttons/Button14" to="." method="_on_button_1_button_pressed"]
 [connection signal="button_pressed" from="QuestionBoard/Keypad/Buttons/Button15" to="." method="_on_button_1_button_pressed"]
 [connection signal="button_pressed" from="QuestionBoard/Keypad/Buttons/Button16" to="." method="_on_button_1_button_pressed"]
+[connection signal="button_pressed" from="QuestionBoard/Keypad/ClearButton" to="." method="_on_button_1_button_pressed"]
+[connection signal="button_pressed" from="QuestionBoard/Keypad/SubmitButton" to="." method="_on_button_1_button_pressed"]

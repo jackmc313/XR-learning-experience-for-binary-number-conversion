@@ -32,6 +32,7 @@ func show_game_mode(mode: String, conversion: String) -> void:
 
 	elif mode == "challenge":
 		challenge_mode.visible = true
+		challenge_mode.start_challenge(conversion)
 		print("Opening Challenge Mode: ", conversion)
 
 func _on_poke_body_contact_start(body: Node3D) -> void:

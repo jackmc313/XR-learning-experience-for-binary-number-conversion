@@ -18,5 +18,13 @@ func _on_poke_body_contact_start(body: Node3D) -> void:
 
 
 func _on_button_1_button_pressed(value: String) -> void:
-	current_answer += value
-	$QuestionBoard/AnswerLabel.text = current_answer
+	if value == "CLEAR":
+		current_answer = ""
+		$QuestionBoard/AnswerLabel.text = ""
+
+	elif value == "SUBMIT":
+		print("Submit pressed")
+
+	else:
+		current_answer += value
+		$QuestionBoard/AnswerLabel.text = current_answer
