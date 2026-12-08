@@ -30,17 +30,8 @@ func start_challenge(conversion: String) -> void:
 
 
 func generate_question() -> void:
-	var max_number = 15
 
-	if selected_conversion in [
-		"Binary to Hexadecimal",
-		"Hexadecimal to Binary",
-		"Decimal to Hexadecimal",
-		"Hexadecimal to Decimal"
-	]:
-		max_number = 255
-
-	var number = randi_range(0, max_number)
+	var number = randi_range(0, 255)
 	var source = ""
 	var from_type = ""
 	var to_type = ""
@@ -85,7 +76,8 @@ func generate_question() -> void:
 		_:
 			print("Unknown conversion: ", selected_conversion)
 			return
-
+			
+	update_keypad(to_type)
 	$QuestionBoard/QuestionLabel.text = "Convert " + source + " from " + from_type + " to " + to_type
 
 	current_answer = ""
@@ -120,6 +112,25 @@ func to_hexadecimal(number: int) -> String:
 
 	return result
 
+func update_keypad(to_type: String) -> void:
+	for button in $QuestionBoard/Keypad/Buttons.get_children():
+		var should_show = true
+
+		if to_type == "Binary":
+			should_show = button.button_value in ["0", "1"]
+
+		elif to_type == "Decimal":
+			should_show = button.button_value in [
+				"0", "1", "2", "3", "4",
+				"5", "6", "7", "8", "9"
+			]
+
+		elif to_type == "Hexadecimal":
+			should_show = true
+
+		button.visible = should_show
+		button.get_node("CollisionShape3D").disabled = not should_show
+		
 func _on_poke_body_contact_start(body: Node3D) -> void:
 	if body.has_method("press"):
 		body.press()
