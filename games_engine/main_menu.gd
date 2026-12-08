@@ -1,10 +1,11 @@
 extends Control
 
 func _on_practice_button_pressed() -> void:
-	get_parent().show_conversion_selection()
+	get_parent().show_conversion_selection("practice")
+
 
 func _on_challenge_button_pressed() -> void:
-	get_parent().show_conversion_selection()
+	get_parent().show_conversion_selection("challenge")
 
 func _on_how_to_play_button_pressed() -> void:
 	print("How to Play selected")

@@ -1,0 +1,324 @@
+[gd_scene format=3 uid="uid://x0uwh57bg5ge"]
+
+[ext_resource type="Script" uid="uid://dn4ld6x02tdq" path="res://games_engine/challenge_mode.gd" id="1_l1nau"]
+[ext_resource type="Script" uid="uid://c6h68g08qqhtx" path="res://games_engine/Keypad_button.gd" id="1_twdyv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oxwdp"]
+albedo_color = Color(0.28235295, 0.93333334, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u44x4"]
+size = Vector3(1.6, 1.5, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b3bof"]
+size = Vector3(0.7, 0.15, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oxwdp"]
+size = Vector3(0.12, 0.12, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_grxrt"]
+size = Vector3(0.15, 0.15, 0.05)
+
+[node name="ChallengeMode" type="Node3D" unique_id=342496385]
+script = ExtResource("1_l1nau")
+
+[node name="QuestionBoard" type="Node3D" parent="." unique_id=462354061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.6)
+
+[node name="Board" type="MeshInstance3D" parent="QuestionBoard" unique_id=1697669034]
+material_override = SubResource("StandardMaterial3D_oxwdp")
+mesh = SubResource("BoxMesh_u44x4")
+
+[node name="QuestionLabel" type="Label3D" parent="QuestionBoard" unique_id=156587197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.04)
+text = "Question"
+
+[node name="AnswerPanel" type="MeshInstance3D" parent="QuestionBoard" unique_id=600803979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.04)
+mesh = SubResource("BoxMesh_b3bof")
+
+[node name="AnswerLabel" type="Label3D" parent="QuestionBoard" unique_id=1070529580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.06)
+text = "Your Answer:"
+font_size = 15
+
+[node name="Keypad" type="Node3D" parent="QuestionBoard" unique_id=1931446301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0.084)
+
+[node name="Buttons" type="Node3D" parent="QuestionBoard/Keypad" unique_id=3161639]
+
+[node name="Button1" type="StaticBody3D" parent="QuestionBoard/Keypad/Buttons" unique_id=1308255677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.225, 0.225, 0)
+script = ExtResource("1_twdyv")
+button_value = "0"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="QuestionBoard/Keypad/Buttons/Button1" unique_id=413102987]
+mesh = SubResource("BoxMesh_oxwdp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="QuestionBoard/Keypad/Buttons/Button1" unique_id=1101847337]
+shape = SubResource("BoxShape3D_grxrt")
+
+[node name="Label3D" type="Label3D" parent="QuestionBoard/Keypad/Buttons/Button1" unique_id=1134019489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+text = "0"
+font_size = 15
+
+[node name="Button2" type="StaticBody3D" parent="QuestionBoard/Keypad/Buttons" unique_id=1302485369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 0.225, 0)
+script = ExtResource("1_twdyv")
+button_value = "1"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="QuestionBoard/Keypad/Buttons/Button2" unique_id=1576408525]
+mesh = SubResource("BoxMesh_oxwdp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="QuestionBoard/Keypad/Buttons/Button2" unique_id=1728461869]
+shape = SubResource("BoxShape3D_grxrt")
+
+[node name="Label3D" type="Label3D" parent="QuestionBoard/Keypad/Buttons/Button2" unique_id=1621271051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+text = "1"
+font_size = 15
+
+[node name="Button3" type="StaticBody3D" parent="QuestionBoard/Keypad/Buttons" unique_id=2139711468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.075, 0.225, 0)
+script = ExtResource("1_twdyv")
+button_value = "2"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="QuestionBoard/Keypad/Buttons/Button3" unique_id=493135374]
+mesh = SubResource("BoxMesh_oxwdp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="QuestionBoard/Keypad/Buttons/Button3" unique_id=1622425204]
+shape = SubResource("BoxShape3D_grxrt")
+
+[node name="Label3D" type="Label3D" parent="QuestionBoard/Keypad/Buttons/Button3" unique_id=484393606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+text = "2
+"
+font_size = 15
+
+[node name="Button4" type="StaticBody3D" parent="QuestionBoard/Keypad/Buttons" unique_id=1951268512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.225, 0.225, 0)
+script = ExtResource("1_twdyv")
+button_value = "3"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="QuestionBoard/Keypad/Buttons/Button4" unique_id=1619553166]
+mesh = SubResource("BoxMesh_oxwdp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="QuestionBoard/Keypad/Buttons/Button4" unique_id=1710828510]
+shape = SubResource("BoxShape3D_grxrt")
+
+[node name="Label3D" type="Label3D" parent="QuestionBoard/Keypad/Buttons/Button4" unique_id=1313888976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+text = "3"
+font_size = 15
+
+[node name="Button5" type="StaticBody3D" parent="QuestionBoard/Keypad/Buttons" unique_id=1996139184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.225, 0.075, 0)
+script = ExtResource("1_twdyv")
+button_value = "4"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="QuestionBoard/Keypad/Buttons/Button5" unique_id=710209745]
+mesh = SubResource("BoxMesh_oxwdp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="QuestionBoard/Keypad/Buttons/Button5" unique_id=90952312]
+shape = SubResource("BoxShape3D_grxrt")
+
+[node name="Label3D" type="Label3D" parent="QuestionBoard/Keypad/Buttons/Button5" unique_id=1454831205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+text = "4"
+font_size = 15
+
+[node name="Button6" type="StaticBody3D" parent="QuestionBoard/Keypad/Buttons" unique_id=335589813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 0.075, 0)
+script = ExtResource("1_twdyv")
+button_value = "5"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="QuestionBoard/Keypad/Buttons/Button6" unique_id=1956571169]
+mesh = SubResource("BoxMesh_oxwdp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="QuestionBoard/Keypad/Buttons/Button6" unique_id=81827825]
+shape = SubResource("BoxShape3D_grxrt")
+
+[node name="Label3D" type="Label3D" parent="QuestionBoard/Keypad/Buttons/Button6" unique_id=21407977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+text = "5"
+font_size = 15
+
+[node name="Button7" type="StaticBody3D" parent="QuestionBoard/Keypad/Buttons" unique_id=1059490252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.075, 0.075, 0)
+script = ExtResource("1_twdyv")
+button_value = "6"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="QuestionBoard/Keypad/Buttons/Button7" unique_id=504837361]
+mesh = SubResource("BoxMesh_oxwdp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="QuestionBoard/Keypad/Buttons/Button7" unique_id=231403696]
+shape = SubResource("BoxShape3D_grxrt")
+
+[node name="Label3D" type="Label3D" parent="QuestionBoard/Keypad/Buttons/Button7" unique_id=542512935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+text = "6"
+font_size = 15
+
+[node name="Button8" type="StaticBody3D" parent="QuestionBoard/Keypad/Buttons" unique_id=1172225659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.225, 0.075, 0)
+script = ExtResource("1_twdyv")
+button_value = "7"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="QuestionBoard/Keypad/Buttons/Button8" unique_id=1188422968]
+mesh = SubResource("BoxMesh_oxwdp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="QuestionBoard/Keypad/Buttons/Button8" unique_id=36656595]
+shape = SubResource("BoxShape3D_grxrt")
+
+[node name="Label3D" type="Label3D" parent="QuestionBoard/Keypad/Buttons/Button8" unique_id=1845063655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+text = "7"
+font_size = 15
+
+[node name="Button9" type="StaticBody3D" parent="QuestionBoard/Keypad/Buttons" unique_id=245540591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.225, -0.075, 0)
+script = ExtResource("1_twdyv")
+button_value = "8"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="QuestionBoard/Keypad/Buttons/Button9" unique_id=1365940613]
+mesh = SubResource("BoxMesh_oxwdp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="QuestionBoard/Keypad/Buttons/Button9" unique_id=328434682]
+shape = SubResource("BoxShape3D_grxrt")
+
+[node name="Label3D" type="Label3D" parent="QuestionBoard/Keypad/Buttons/Button9" unique_id=201240304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+text = "8"
+font_size = 15
+
+[node name="Button10" type="StaticBody3D" parent="QuestionBoard/Keypad/Buttons" unique_id=498111974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, -0.075, 0)
+script = ExtResource("1_twdyv")
+button_value = "9"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="QuestionBoard/Keypad/Buttons/Button10" unique_id=1101455776]
+mesh = SubResource("BoxMesh_oxwdp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="QuestionBoard/Keypad/Buttons/Button10" unique_id=488231674]
+shape = SubResource("BoxShape3D_grxrt")
+
+[node name="Label3D" type="Label3D" parent="QuestionBoard/Keypad/Buttons/Button10" unique_id=1079447948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+text = "9"
+font_size = 15
+
+[node name="Button11" type="StaticBody3D" parent="QuestionBoard/Keypad/Buttons" unique_id=1367529139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.075, -0.075, 0)
+script = ExtResource("1_twdyv")
+button_value = "A"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="QuestionBoard/Keypad/Buttons/Button11" unique_id=1186200066]
+mesh = SubResource("BoxMesh_oxwdp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="QuestionBoard/Keypad/Buttons/Button11" unique_id=1413339785]
+shape = SubResource("BoxShape3D_grxrt")
+
+[node name="Label3D" type="Label3D" parent="QuestionBoard/Keypad/Buttons/Button11" unique_id=1454615298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+text = "A"
+font_size = 15
+
+[node name="Button12" type="StaticBody3D" parent="QuestionBoard/Keypad/Buttons" unique_id=1225449382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.225, -0.075, 0)
+script = ExtResource("1_twdyv")
+button_value = "B"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="QuestionBoard/Keypad/Buttons/Button12" unique_id=632188830]
+mesh = SubResource("BoxMesh_oxwdp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="QuestionBoard/Keypad/Buttons/Button12" unique_id=170373787]
+shape = SubResource("BoxShape3D_grxrt")
+
+[node name="Label3D" type="Label3D" parent="QuestionBoard/Keypad/Buttons/Button12" unique_id=1268601620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+text = "B"
+font_size = 15
+
+[node name="Button13" type="StaticBody3D" parent="QuestionBoard/Keypad/Buttons" unique_id=1257978825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.225, -0.225, 0)
+script = ExtResource("1_twdyv")
+button_value = "C"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="QuestionBoard/Keypad/Buttons/Button13" unique_id=569203385]
+mesh = SubResource("BoxMesh_oxwdp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="QuestionBoard/Keypad/Buttons/Button13" unique_id=779589873]
+shape = SubResource("BoxShape3D_grxrt")
+
+[node name="Label3D" type="Label3D" parent="QuestionBoard/Keypad/Buttons/Button13" unique_id=159950701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+text = "C"
+font_size = 15
+
+[node name="Button14" type="StaticBody3D" parent="QuestionBoard/Keypad/Buttons" unique_id=694569318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, -0.225, 0)
+script = ExtResource("1_twdyv")
+button_value = "D"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="QuestionBoard/Keypad/Buttons/Button14" unique_id=1366559264]
+mesh = SubResource("BoxMesh_oxwdp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="QuestionBoard/Keypad/Buttons/Button14" unique_id=1030524644]
+shape = SubResource("BoxShape3D_grxrt")
+
+[node name="Label3D" type="Label3D" parent="QuestionBoard/Keypad/Buttons/Button14" unique_id=1831551279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+text = "D"
+font_size = 15
+
+[node name="Button15" type="StaticBody3D" parent="QuestionBoard/Keypad/Buttons" unique_id=2058737359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.075, -0.225, 0)
+script = ExtResource("1_twdyv")
+button_value = "E"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="QuestionBoard/Keypad/Buttons/Button15" unique_id=2073546975]
+mesh = SubResource("BoxMesh_oxwdp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="QuestionBoard/Keypad/Buttons/Button15" unique_id=1504780512]
+shape = SubResource("BoxShape3D_grxrt")
+
+[node name="Label3D" type="Label3D" parent="QuestionBoard/Keypad/Buttons/Button15" unique_id=247105509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+text = "E"
+font_size = 15
+
+[node name="Button16" type="StaticBody3D" parent="QuestionBoard/Keypad/Buttons" unique_id=1038548558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.225, -0.225, 0)
+script = ExtResource("1_twdyv")
+button_value = "F"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="QuestionBoard/Keypad/Buttons/Button16" unique_id=911711528]
+mesh = SubResource("BoxMesh_oxwdp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="QuestionBoard/Keypad/Buttons/Button16" unique_id=737378012]
+shape = SubResource("BoxShape3D_grxrt")
+
+[node name="Label3D" type="Label3D" parent="QuestionBoard/Keypad/Buttons/Button16" unique_id=332467423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+text = "F"
+font_size = 15
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=957060044]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 1.7, 0)
+
+[connection signal="button_pressed" from="QuestionBoard/Keypad/Buttons/Button1" to="." method="_on_button_1_button_pressed"]
+[connection signal="button_pressed" from="QuestionBoard/Keypad/Buttons/Button2" to="." method="_on_button_1_button_pressed"]
+[connection signal="button_pressed" from="QuestionBoard/Keypad/Buttons/Button3" to="." method="_on_button_1_button_pressed"]
+[connection signal="button_pressed" from="QuestionBoard/Keypad/Buttons/Button4" to="." method="_on_button_1_button_pressed"]
+[connection signal="button_pressed" from="QuestionBoard/Keypad/Buttons/Button5" to="." method="_on_button_1_button_pressed"]
+[connection signal="button_pressed" from="QuestionBoard/Keypad/Buttons/Button6" to="." method="_on_button_1_button_pressed"]
+[connection signal="button_pressed" from="QuestionBoard/Keypad/Buttons/Button7" to="." method="_on_button_1_button_pressed"]
+[connection signal="button_pressed" from="QuestionBoard/Keypad/Buttons/Button8" to="." method="_on_button_1_button_pressed"]
+[connection signal="button_pressed" from="QuestionBoard/Keypad/Buttons/Button9" to="." method="_on_button_1_button_pressed"]
+[connection signal="button_pressed" from="QuestionBoard/Keypad/Buttons/Button10" to="." method="_on_button_1_button_pressed"]
+[connection signal="button_pressed" from="QuestionBoard/Keypad/Buttons/Button11" to="." method="_on_button_1_button_pressed"]
+[connection signal="button_pressed" from="QuestionBoard/Keypad/Buttons/Button12" to="." method="_on_button_1_button_pressed"]
+[connection signal="button_pressed" from="QuestionBoard/Keypad/Buttons/Button13" to="." method="_on_button_1_button_pressed"]
+[connection signal="button_pressed" from="QuestionBoard/Keypad/Buttons/Button14" to="." method="_on_button_1_button_pressed"]
+[connection signal="button_pressed" from="QuestionBoard/Keypad/Buttons/Button15" to="." method="_on_button_1_button_pressed"]
+[connection signal="button_pressed" from="QuestionBoard/Keypad/Buttons/Button16" to="." method="_on_button_1_button_pressed"]

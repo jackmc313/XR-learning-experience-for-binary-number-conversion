@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://yy16rpwuvkb"]
 
+[ext_resource type="Script" uid="uid://b53bw7ex6w03l" path="res://games_engine/xr_origin_3d.gd" id="1_1j7fh"]
 [ext_resource type="Script" uid="uid://e0tg3ajyvad4" path="res://games_engine/hand.gd" id="7_2sspw"]
 [ext_resource type="Script" uid="uid://muj58x3jqroj" path="res://addons/hand_pose_detector/hand_pose_detector.gd" id="8_osuj2"]
 [ext_resource type="Resource" uid="uid://ckjd0xa2a240p" path="res://addons/hand_pose_detector/poses/standard_pose_set.tres" id="9_x7nt5"]
@@ -14,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://cw15c1hfopngs" path="res://games_engine/ui_manager.tscn" id="15_063al"]
 [ext_resource type="PackedScene" uid="uid://bnf6crykenhd2" path="res://addons/hand_pose_detector/hands/RightHandHumanoid.gltf" id="16_n6pw6"]
 [ext_resource type="PackedScene" uid="uid://df5hynbooj1uj" path="res://addons/hand_pose_detector/hand_pose_detector.tscn" id="17_f4vkd"]
+[ext_resource type="PackedScene" uid="uid://x0uwh57bg5ge" path="res://games_engine/challenge_mode.tscn" id="17_riuxy"]
 [ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="18_njldn"]
 
 [sub_resource type="Resource" id="Resource_c8e3v"]
@@ -129,20 +131,20 @@ _bundled = {
 "version": 3
 }
 
-[sub_resource type="QuadMesh" id="QuadMesh_60gy2"]
+[sub_resource type="QuadMesh" id="QuadMesh_1j7fh"]
 resource_local_to_scene = true
 size = Vector2(0.8, 0.65)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_1j7fh"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_riuxy"]
 viewport_path = NodePath("XROrigin3D/MenuPosition/Viewport2Din3D/Viewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_riuxy"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ui71"]
 transparency = 1
 cull_mode = 2
-albedo_texture = SubResource("ViewportTexture_1j7fh")
+albedo_texture = SubResource("ViewportTexture_riuxy")
 texture_filter = 1
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_0ui71"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_xsi14"]
 resource_local_to_scene = true
 size = Vector3(0.8, 0.65, 0.02)
 
@@ -204,6 +206,7 @@ ambient_light_color = Color(1, 1, 1, 1)
 [node name="root" type="Node3D" unique_id=1496378130]
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=811185315]
+script = ExtResource("1_1j7fh")
 
 [node name="left" type="XRNode3D" parent="XROrigin3D" unique_id=857214756]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28372958, 0.03631089, 0)
@@ -319,15 +322,15 @@ screen_size = Vector2(0.8, 0.65)
 scene = ExtResource("15_063al")
 viewport_size = Vector2(1000, 800)
 transparent = 1
-scene_properties_keys = PackedStringArray()
+scene_properties_keys = PackedStringArray("ui_manager.gd")
 
 [node name="Viewport" parent="XROrigin3D/MenuPosition/Viewport2Din3D" index="0"]
 size = Vector2i(1000, 800)
 
 [node name="Screen" parent="XROrigin3D/MenuPosition/Viewport2Din3D" index="1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -0.8)
-mesh = SubResource("QuadMesh_60gy2")
-surface_material_override/0 = SubResource("StandardMaterial3D_riuxy")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30249017, -0.8)
+mesh = SubResource("QuadMesh_1j7fh")
+surface_material_override/0 = SubResource("StandardMaterial3D_0ui71")
 
 [node name="StaticBody3D" parent="XROrigin3D/MenuPosition/Viewport2Din3D" index="2"]
 screen_size = Vector2(0.8, 0.65)
@@ -335,7 +338,11 @@ viewport_size = Vector2(1000, 800)
 
 [node name="CollisionShape3D" parent="XROrigin3D/MenuPosition/Viewport2Din3D/StaticBody3D" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -0.8)
-shape = SubResource("BoxShape3D_0ui71")
+shape = SubResource("BoxShape3D_xsi14")
+
+[node name="ChallengeMode" parent="XROrigin3D/MenuPosition" unique_id=342496385 instance=ExtResource("17_riuxy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
+visible = false
 
 [node name="start_passthrough" type="Node" parent="." unique_id=394152677]
 script = SubResource("GDScript_6uc5y")
