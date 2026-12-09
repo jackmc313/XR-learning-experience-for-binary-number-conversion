@@ -19,6 +19,12 @@ size = Vector3(0.12, 0.12, 0.05)
 [sub_resource type="BoxShape3D" id="BoxShape3D_fom8w"]
 size = Vector3(0.12, 0.12, 0.05)
 
+[sub_resource type="BoxMesh" id="BoxMesh_0nrlo"]
+size = Vector3(0.4, 0.2, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7hjky"]
+size = Vector3(0.4, 0.2, 0.05)
+
 [node name="PracticeMode" type="Node3D" unique_id=1819433570]
 script = ExtResource("1_0nrlo")
 
@@ -29,12 +35,9 @@ mesh = SubResource("BoxMesh_u44x4")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0.04)
 text = "Practice mode"
 
-[node name="Label3D2" type="Label3D" parent="." unique_id=1716759469]
+[node name="ResultLabel" type="Label3D" parent="." unique_id=1716759469]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0.04)
 text = "Result: 0"
-
-[node name="NumberLabel" type="Label3D" parent="." unique_id=1838759957]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0.04)
 
 [node name="NumberControls" type="Node3D" parent="." unique_id=1661409424]
 
@@ -75,5 +78,21 @@ shape = SubResource("BoxShape3D_fom8w")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
 text = "-"
 
+[node name="BackButton" type="StaticBody3D" parent="." unique_id=1113673754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.1, 0.04)
+script = ExtResource("2_l1nau")
+button_value = "BACK"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BackButton" unique_id=1406435528]
+mesh = SubResource("BoxMesh_0nrlo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BackButton" unique_id=345896298]
+shape = SubResource("BoxShape3D_7hjky")
+
+[node name="Label3D" type="Label3D" parent="BackButton" unique_id=1377287376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+text = "Back"
+
 [connection signal="button_pressed" from="NumberControls/Number/Increase" to="NumberControls/Number" method="_on_increase_button_pressed"]
 [connection signal="button_pressed" from="NumberControls/Number/Decrease" to="NumberControls/Number" method="_on_decrease_button_pressed"]
+[connection signal="button_pressed" from="BackButton" to="." method="_on_back_button_button_pressed"]

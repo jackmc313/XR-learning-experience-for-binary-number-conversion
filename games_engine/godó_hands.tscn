@@ -346,6 +346,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
 visible = false
 
 [node name="PracticeMode" parent="XROrigin3D/MenuPosition" unique_id=1819433570 instance=ExtResource("18_riuxy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 
 [node name="start_passthrough" type="Node" parent="." unique_id=394152677]
 script = SubResource("GDScript_6uc5y")

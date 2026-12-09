@@ -4,4 +4,56 @@ var selected_conversion: String = ""
 
 func start_practice(conversion: String) -> void:
 	selected_conversion = conversion
-	print("Starting Practice Mode: ", selected_conversion)
+
+	var number_node = $NumberControls/Number
+
+	match selected_conversion:
+		"Binary to Decimal", "Binary to Hexadecimal":
+			number_node.digit_type = "Binary"
+
+		"Decimal to Binary", "Decimal to Hexadecimal":
+			number_node.digit_type = "Decimal"
+
+		"Hexadecimal to Binary", "Hexadecimal to Decimal":
+			number_node.digit_type = "Hexadecimal"
+
+	number_node.update_display()
+	$TitleLabel.text = "Practice: " + conversion
+	update_result()
+
+func update_result() -> void:
+	var number_node = $NumberControls/Number
+	var value: int = number_node.current_value
+	var result = ""
+	var result_type = ""
+
+	match selected_conversion:
+		"Binary to Decimal":
+			result = str(value)
+
+		"Decimal to Binary":
+			result = to_binary(value)
+
+		"Binary to Hexadecimal":
+			result = to_hexadecimal(value)
+
+		"Hexadecimal to Binary":
+			result = to_binary(value)
+
+		"Decimal to Hexadecimal":
+			result = to_hexadecimal(value)
+
+		"Hexadecimal to Decimal":
+			result = str(value)
+
+	$ResultLabel.text = result_type + ":\n" + result
+
+func to_binary(number: int) -> String:
+	return "0" if number == 0 else String.num_int64(number, 2)
+
+func to_hexadecimal(number: int) -> String:
+	return "0" if number == 0 else String.num_int64(number, 16).to_upper()
+
+
+func _on_back_button_button_pressed(value: String) -> void:
+	get_tree().current_scene.get_node("XROrigin3D").show_menu()
