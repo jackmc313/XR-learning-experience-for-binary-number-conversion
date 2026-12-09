@@ -3,24 +3,26 @@ extends XROrigin3D
 
 @onready var menu = $MenuPosition/Viewport2Din3D
 @onready var challenge_mode = $MenuPosition/ChallengeMode
-#@onready var practice_mode = $MenuPosition/PracticeMode
+@onready var practice_mode = $MenuPosition/PracticeMode
 
 var selected_conversion: String = ""
 
 func _ready() -> void:
 	menu.visible = true
 	challenge_mode.visible = false
-	#practice_mode.visible = false
+	practice_mode.visible = false
 	$right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D/tip5/Poke/PokeBody.body_contact_start.connect(_on_poke_body_contact_start)
 
 func show_challenge_mode(conversion: String) -> void:
 	selected_conversion = conversion
 	menu.visible = false
 	challenge_mode.visible = true
+	practice_mode.visible = false
 	print("Starting: ", selected_conversion)
 
 func show_menu() -> void:
 	challenge_mode.visible = false
+	practice_mode.visible = false
 	menu.visible = true
 	
 func show_game_mode(mode: String, conversion: String) -> void:
@@ -28,6 +30,8 @@ func show_game_mode(mode: String, conversion: String) -> void:
 	menu.visible = false
 
 	if mode == "practice":
+		practice_mode.visible = true
+		practice_mode.start_practice(conversion)
 		print("Opening Practice Mode: ", conversion)
 
 	elif mode == "challenge":

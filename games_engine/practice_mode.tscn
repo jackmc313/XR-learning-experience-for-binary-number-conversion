@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b62treawvewd0"]
 
+[ext_resource type="Script" uid="uid://bcqw6m4yuo6i1" path="res://games_engine/practice_mode.gd" id="1_0nrlo"]
 [ext_resource type="Script" uid="uid://b0cyf880mw56d" path="res://games_engine/number.gd" id="1_twdyv"]
 [ext_resource type="Script" uid="uid://c6h68g08qqhtx" path="res://games_engine/Keypad_button.gd" id="2_l1nau"]
 
@@ -19,6 +20,7 @@ size = Vector3(0.12, 0.12, 0.05)
 size = Vector3(0.12, 0.12, 0.05)
 
 [node name="PracticeMode" type="Node3D" unique_id=1819433570]
+script = ExtResource("1_0nrlo")
 
 [node name="Board" type="MeshInstance3D" parent="." unique_id=1128604137]
 mesh = SubResource("BoxMesh_u44x4")
@@ -40,12 +42,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0.04)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0.06)
 script = ExtResource("1_twdyv")
 
-[node name="Numberlabel2" type="Label3D" parent="NumberControls/Number" unique_id=2095532616]
+[node name="NumberLabel2" type="Label3D" parent="NumberControls/Number" unique_id=2095532616]
 text = "0"
 
 [node name="Increase" type="StaticBody3D" parent="NumberControls/Number" unique_id=415841472]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
 script = ExtResource("2_l1nau")
+button_value = "INCREASE"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="NumberControls/Number/Increase" unique_id=521124586]
 mesh = SubResource("BoxMesh_b3bof")
@@ -60,6 +63,7 @@ text = "+"
 [node name="Decrease" type="StaticBody3D" parent="NumberControls/Number" unique_id=886836807]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
 script = ExtResource("2_l1nau")
+button_value = "DECREASE"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="NumberControls/Number/Decrease" unique_id=597533396]
 mesh = SubResource("BoxMesh_grxrt")
