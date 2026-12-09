@@ -21,24 +21,36 @@ func show_challenge_mode(conversion: String) -> void:
 	print("Starting: ", selected_conversion)
 
 func show_menu() -> void:
+	challenge_mode.set_interaction_enabled(false)
+	practice_mode.set_interaction_enabled(false)
+
 	challenge_mode.visible = false
 	practice_mode.visible = false
 	menu.visible = true
 	
 func show_game_mode(mode: String, conversion: String) -> void:
 	selected_conversion = conversion
+
 	menu.visible = false
+	challenge_mode.visible = false
+	practice_mode.visible = false
+
+	challenge_mode.set_interaction_enabled(false)
+	practice_mode.set_interaction_enabled(false)
 
 	if mode == "practice":
 		practice_mode.visible = true
+		practice_mode.set_interaction_enabled(true)
 		practice_mode.start_practice(conversion)
 		print("Opening Practice Mode: ", conversion)
 
 	elif mode == "challenge":
 		challenge_mode.visible = true
+		challenge_mode.set_interaction_enabled(true)
 		challenge_mode.start_challenge(conversion)
 		print("Opening Challenge Mode: ", conversion)
-
+		
+		
 func _on_poke_body_contact_start(body: Node3D) -> void:
 	if body.has_method("press"):
 		body.press()

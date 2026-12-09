@@ -153,6 +153,15 @@ func _on_button_1_button_pressed(value: String) -> void:
 		current_answer += value
 		$QuestionBoard/AnswerLabel.text = current_answer
 
+#this is needed because the button click sound registers the buttons even if they are invisble
+func set_interaction_enabled(enabled: bool) -> void:
+	for button in $QuestionBoard/Keypad/Buttons.get_children():
+		button.get_node("CollisionShape3D").disabled = not enabled
+
+	$QuestionBoard/Keypad/ClearButton/CollisionShape3D.disabled = not enabled
+	$QuestionBoard/Keypad/SubmitButton/CollisionShape3D.disabled = not enabled
+	$QuestionBoard/NextQuestionButton/CollisionShape3D.disabled = not enabled
+	
 func submit_answer() -> void:
 	if has_submitted or current_answer.is_empty():
 		return

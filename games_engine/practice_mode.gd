@@ -22,6 +22,13 @@ func start_practice(conversion: String) -> void:
 	number_node.update_display()
 	$TitleLabel.text = "Practice: " + conversion
 	update_result()
+
+#this is needed because the button click sound registers the buttons even if they are invisble
+func set_interaction_enabled(enabled: bool) -> void:
+	$NumberControls/Number/Increase/CollisionShape3D.disabled = not enabled
+	$NumberControls/Number/Decrease/CollisionShape3D.disabled = not enabled
+	$BackButton/CollisionShape3D.disabled = not enabled
+	$ExplanationButton/CollisionShape3D.disabled = not enabled
 	
 func update_result() -> void:
 	var number_node = $NumberControls/Number
@@ -68,8 +75,5 @@ func _on_back_button_button_pressed(value: String) -> void:
 
 
 func _on_explanation_button_button_pressed(value: String) -> void:
-	explanation_open = not explanation_open
-	$ExplanationBoard/Board2.visible = explanation_open
-
-	if explanation_open:
-		$ExplanationBoard/Label3D.text = "TEST EXPLANATION"
+	$ExplanationBoard.visible = not $ExplanationBoard.visible
+	$ExplanationBoard/Label3D.text = "TEST EXPLANATION"
