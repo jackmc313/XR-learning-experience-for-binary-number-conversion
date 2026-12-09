@@ -6,6 +6,7 @@ func start_practice(conversion: String) -> void:
 	selected_conversion = conversion
 
 	var number_node = $NumberControls/Number
+	number_node.current_value = 0
 
 	match selected_conversion:
 		"Binary to Decimal", "Binary to Hexadecimal":
