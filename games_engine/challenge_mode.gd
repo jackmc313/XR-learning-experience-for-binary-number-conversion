@@ -167,3 +167,7 @@ func submit_answer() -> void:
 		$QuestionBoard/FeedbackLabel.text = "Incorrect! Answer: " + correct_answer
 
 	$QuestionBoard/ScoreLabel.text = "Score: " + str(score) + "/" + str(questions_answered)
+
+
+func _on_back_button_button_pressed(value: String) -> void:
+	get_tree().current_scene.get_node("XROrigin3D").show_menu()

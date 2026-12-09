@@ -37,10 +37,10 @@ size = Vector3(0.45, 0.15, 0.04)
 size = Vector3(0.45, 0.152, 0.05)
 
 [sub_resource type="BoxMesh" id="BoxMesh_roi7d"]
-size = Vector3(0.4, 0.2, 0.05)
+size = Vector3(0.3, 0.15, 0.05)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_n4rys"]
-size = Vector3(0.4, 0.2, 0.05)
+size = Vector3(0.3, 0.15, 0.05)
 
 [node name="ChallengeMode" type="Node3D" unique_id=342496385]
 script = ExtResource("1_l1nau")
@@ -389,7 +389,7 @@ text = "Next Question"
 font_size = 12
 
 [node name="BackButton" type="StaticBody3D" parent="QuestionBoard" unique_id=1815816727]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.1, 0.04)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, -0.37, 0.04)
 script = ExtResource("1_twdyv")
 button_value = "BACK"
 
@@ -402,6 +402,7 @@ shape = SubResource("BoxShape3D_n4rys")
 [node name="Label3D" type="Label3D" parent="QuestionBoard/BackButton" unique_id=1197737896]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
 text = "Back"
+font_size = 20
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=957060044]
 transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 1.7, 0)
@@ -425,3 +426,4 @@ transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49
 [connection signal="button_pressed" from="QuestionBoard/Keypad/ClearButton" to="." method="_on_button_1_button_pressed"]
 [connection signal="button_pressed" from="QuestionBoard/Keypad/SubmitButton" to="." method="_on_button_1_button_pressed"]
 [connection signal="button_pressed" from="QuestionBoard/NextQuestionButton" to="." method="_on_button_1_button_pressed"]
+[connection signal="button_pressed" from="QuestionBoard/BackButton" to="." method="_on_back_button_button_pressed"]
