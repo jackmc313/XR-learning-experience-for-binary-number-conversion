@@ -39,8 +39,10 @@ func update_display() -> void:
 
 
 func _on_increase_button_pressed(value: String) -> void:
-	pass # Replace with function body.
+	increase()
+	pass 
 
 
 func _on_decrease_button_pressed(value: String) -> void:
-	pass # Replace with function body.
+	decrease()
+	pass 
