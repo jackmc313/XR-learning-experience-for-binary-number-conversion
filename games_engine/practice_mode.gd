@@ -22,7 +22,7 @@ func start_practice(conversion: String) -> void:
 	number_node.update_display()
 	$TitleLabel.text = "Practice: " + conversion
 	update_result()
-
+	
 func update_result() -> void:
 	var number_node = $NumberControls/Number
 	var value: int = number_node.current_value
@@ -69,7 +69,7 @@ func _on_back_button_button_pressed(value: String) -> void:
 
 func _on_explanation_button_button_pressed(value: String) -> void:
 	explanation_open = not explanation_open
-	$ExplanationBoard/ExplanationBoard.visible = explanation_open
+	$ExplanationBoard/Board2.visible = explanation_open
 
 	if explanation_open:
-		$ExplanationBoard/ExplanationLabel.text = "TEST EXPLANATION"
+		$ExplanationBoard/Label3D.text = "TEST EXPLANATION"

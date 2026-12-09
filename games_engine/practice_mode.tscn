@@ -121,6 +121,7 @@ text = "Explain"
 font_size = 25
 
 [node name="ExplanationBoard" type="Node3D" parent="." unique_id=1268120469]
+visible = false
 
 [node name="Board2" type="MeshInstance3D" parent="ExplanationBoard" unique_id=1968999524]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -1.65, 0, 0.45)
