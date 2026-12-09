@@ -1,3 +1,75 @@
 [gd_scene format=3 uid="uid://b62treawvewd0"]
 
+[ext_resource type="Script" uid="uid://b0cyf880mw56d" path="res://games_engine/number.gd" id="1_twdyv"]
+[ext_resource type="Script" uid="uid://c6h68g08qqhtx" path="res://games_engine/Keypad_button.gd" id="2_l1nau"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_u44x4"]
+size = Vector3(2.2, 1.8, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b3bof"]
+size = Vector3(0.12, 0.12, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oxwdp"]
+size = Vector3(0.12, 0.12, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_grxrt"]
+size = Vector3(0.12, 0.12, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fom8w"]
+size = Vector3(0.12, 0.12, 0.05)
+
 [node name="PracticeMode" type="Node3D" unique_id=1819433570]
+
+[node name="Board" type="MeshInstance3D" parent="." unique_id=1128604137]
+mesh = SubResource("BoxMesh_u44x4")
+
+[node name="TitleLabel" type="Label3D" parent="." unique_id=361832645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0.04)
+text = "Practice mode"
+
+[node name="Label3D2" type="Label3D" parent="." unique_id=1716759469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0.04)
+text = "Result: 0"
+
+[node name="NumberLabel" type="Label3D" parent="." unique_id=1838759957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0.04)
+
+[node name="NumberControls" type="Node3D" parent="." unique_id=1661409424]
+
+[node name="Number" type="Node3D" parent="NumberControls" unique_id=20843083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0.06)
+script = ExtResource("1_twdyv")
+
+[node name="Numberlabel2" type="Label3D" parent="NumberControls/Number" unique_id=2095532616]
+text = "0"
+
+[node name="Increase" type="StaticBody3D" parent="NumberControls/Number" unique_id=415841472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+script = ExtResource("2_l1nau")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NumberControls/Number/Increase" unique_id=521124586]
+mesh = SubResource("BoxMesh_b3bof")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NumberControls/Number/Increase" unique_id=1873103684]
+shape = SubResource("BoxShape3D_oxwdp")
+
+[node name="Label3D" type="Label3D" parent="NumberControls/Number/Increase" unique_id=2023042595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+text = "+"
+
+[node name="Decrease" type="StaticBody3D" parent="NumberControls/Number" unique_id=886836807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
+script = ExtResource("2_l1nau")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NumberControls/Number/Decrease" unique_id=597533396]
+mesh = SubResource("BoxMesh_grxrt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NumberControls/Number/Decrease" unique_id=2097759068]
+shape = SubResource("BoxShape3D_fom8w")
+
+[node name="Label3D" type="Label3D" parent="NumberControls/Number/Decrease" unique_id=1333448003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+text = "-"
+
+[connection signal="button_pressed" from="NumberControls/Number/Increase" to="NumberControls/Number" method="_on_increase_button_pressed"]
+[connection signal="button_pressed" from="NumberControls/Number/Decrease" to="NumberControls/Number" method="_on_decrease_button_pressed"]
