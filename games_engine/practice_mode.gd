@@ -30,21 +30,27 @@ func update_result() -> void:
 
 	match selected_conversion:
 		"Binary to Decimal":
+			result_type = "Decimal Equivalent"
 			result = str(value)
 
 		"Decimal to Binary":
+			result_type = "Binary Equivalent"
 			result = to_binary(value)
 
 		"Binary to Hexadecimal":
+			result_type = "Hexadecimal Equivalent"
 			result = to_hexadecimal(value)
 
 		"Hexadecimal to Binary":
+			result_type = "Binary Equivalent"
 			result = to_binary(value)
 
 		"Decimal to Hexadecimal":
+			result_type = "Hexadecimal Equivalent"
 			result = to_hexadecimal(value)
 
 		"Hexadecimal to Decimal":
+			result_type = "Decimal Equivalent"
 			result = str(value)
 
 	$ResultLabel.text = result_type + ":\n" + result
