@@ -159,12 +159,17 @@ func submit_answer() -> void:
 
 	has_submitted = true
 	questions_answered += 1
+	
+	var sound_manager = get_tree().current_scene.get_node("XROrigin3D/SoundManager")
+	
 
 	if current_answer.strip_edges().to_upper() == correct_answer:
 		score += 1
 		$QuestionBoard/FeedbackLabel.text = "Correct!"
+		sound_manager.get_node("CorrectSound").play()
 	else:
 		$QuestionBoard/FeedbackLabel.text = "Incorrect! Answer: " + correct_answer
+		sound_manager.get_node("IncorrectSound").play()
 
 	$QuestionBoard/ScoreLabel.text = "Score: " + str(score) + "/" + str(questions_answered)
 

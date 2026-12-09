@@ -19,6 +19,9 @@
 [ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="18_njldn"]
 [ext_resource type="PackedScene" uid="uid://b62treawvewd0" path="res://games_engine/practice_mode.tscn" id="18_riuxy"]
 [ext_resource type="Script" uid="uid://by5tdrovkah6a" path="res://games_engine/sound_manager.gd" id="19_0ui71"]
+[ext_resource type="AudioStream" uid="uid://c62p1kljs4d64" path="res://assets/audio/button_click.mp3" id="20_sj5x8"]
+[ext_resource type="AudioStream" uid="uid://c7sb5e8umw24a" path="res://assets/audio/correct.mp3" id="21_55g43"]
+[ext_resource type="AudioStream" uid="uid://dyu8hcfy3khwe" path="res://assets/audio/WrongAnswer.mp3" id="22_piwkw"]
 
 [sub_resource type="Resource" id="Resource_c8e3v"]
 script = ExtResource("11_cvdvv")
@@ -133,20 +136,20 @@ _bundled = {
 "version": 3
 }
 
-[sub_resource type="QuadMesh" id="QuadMesh_xsi14"]
+[sub_resource type="QuadMesh" id="QuadMesh_p0aur"]
 resource_local_to_scene = true
 size = Vector2(0.8, 0.65)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_fbq83"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_3fldl"]
 viewport_path = NodePath("XROrigin3D/MenuPosition/Viewport2Din3D/Viewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sj5x8"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6frgh"]
 transparency = 1
 cull_mode = 2
-albedo_texture = SubResource("ViewportTexture_fbq83")
+albedo_texture = SubResource("ViewportTexture_3fldl")
 texture_filter = 1
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_55g43"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_fmaia"]
 resource_local_to_scene = true
 size = Vector3(0.8, 0.65, 0.02)
 
@@ -331,8 +334,8 @@ size = Vector2i(1000, 800)
 
 [node name="Screen" parent="XROrigin3D/MenuPosition/Viewport2Din3D" index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30249017, -0.8)
-mesh = SubResource("QuadMesh_xsi14")
-surface_material_override/0 = SubResource("StandardMaterial3D_sj5x8")
+mesh = SubResource("QuadMesh_p0aur")
+surface_material_override/0 = SubResource("StandardMaterial3D_6frgh")
 
 [node name="StaticBody3D" parent="XROrigin3D/MenuPosition/Viewport2Din3D" index="2"]
 screen_size = Vector2(0.8, 0.65)
@@ -340,7 +343,7 @@ viewport_size = Vector2(1000, 800)
 
 [node name="CollisionShape3D" parent="XROrigin3D/MenuPosition/Viewport2Din3D/StaticBody3D" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -0.8)
-shape = SubResource("BoxShape3D_55g43")
+shape = SubResource("BoxShape3D_fmaia")
 
 [node name="ChallengeMode" parent="XROrigin3D/MenuPosition" unique_id=342496385 instance=ExtResource("17_riuxy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
@@ -353,10 +356,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 script = ExtResource("19_0ui71")
 
 [node name="ButtonSound" type="AudioStreamPlayer3D" parent="XROrigin3D/SoundManager" unique_id=843071859]
+stream = ExtResource("20_sj5x8")
 
-[node name="AudioStreamPlayer3D2" type="AudioStreamPlayer3D" parent="XROrigin3D/SoundManager" unique_id=1315907553]
+[node name="CorrectSound" type="AudioStreamPlayer3D" parent="XROrigin3D/SoundManager" unique_id=1315907553]
+stream = ExtResource("21_55g43")
 
-[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="XROrigin3D/SoundManager" unique_id=1470532842]
+[node name="IncorrectSound" type="AudioStreamPlayer3D" parent="XROrigin3D/SoundManager" unique_id=1470532842]
+stream = ExtResource("22_piwkw")
 
 [node name="start_passthrough" type="Node" parent="." unique_id=394152677]
 script = SubResource("GDScript_6uc5y")

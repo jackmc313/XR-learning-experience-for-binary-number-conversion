@@ -18,6 +18,9 @@ func press() -> void:
 
 	can_press = false
 
+	var sound_manager = get_tree().current_scene.get_node("XROrigin3D/SoundManager")
+	sound_manager.get_node("ButtonSound").play()
+	
 	button_pressed.emit(button_value)
 
 	# Visually compress the button
