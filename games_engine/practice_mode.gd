@@ -1,6 +1,7 @@
 extends Node3D
 
 var selected_conversion: String = ""
+var explanation_open: bool = false
 
 func start_practice(conversion: String) -> void:
 	selected_conversion = conversion
@@ -64,3 +65,11 @@ func to_hexadecimal(number: int) -> String:
 
 func _on_back_button_button_pressed(value: String) -> void:
 	get_tree().current_scene.get_node("XROrigin3D").show_menu()
+
+
+func _on_explanation_button_button_pressed(value: String) -> void:
+	explanation_open = not explanation_open
+	$ExplanationBoard/ExplanationBoard.visible = explanation_open
+
+	if explanation_open:
+		$ExplanationBoard/ExplanationLabel.text = "TEST EXPLANATION"

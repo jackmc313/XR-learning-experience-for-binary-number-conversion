@@ -25,6 +25,15 @@ size = Vector3(0.4, 0.2, 0.05)
 [sub_resource type="BoxShape3D" id="BoxShape3D_7hjky"]
 size = Vector3(0.4, 0.2, 0.05)
 
+[sub_resource type="BoxMesh" id="BoxMesh_7hjky"]
+size = Vector3(0.45, 0.2, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iva2y"]
+size = Vector3(0.45, 0.2, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oxwdp"]
+size = Vector3(1.4, 1.6, 0.05)
+
 [node name="PracticeMode" type="Node3D" unique_id=1819433570]
 script = ExtResource("1_0nrlo")
 
@@ -93,6 +102,36 @@ shape = SubResource("BoxShape3D_7hjky")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
 text = "Back"
 
+[node name="ExplanationButton" type="StaticBody3D" parent="." unique_id=1207677610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.1, 0.04)
+script = ExtResource("2_l1nau")
+button_value = "EXPLAINATION"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ExplanationButton" unique_id=1017756697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0, 0)
+mesh = SubResource("BoxMesh_7hjky")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExplanationButton" unique_id=1364177997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0, 0)
+shape = SubResource("BoxShape3D_iva2y")
+
+[node name="Label3D" type="Label3D" parent="ExplanationButton" unique_id=1077939617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0, 0.03)
+text = "Explain"
+font_size = 25
+
+[node name="ExplanationBoard" type="Node3D" parent="." unique_id=1268120469]
+
+[node name="Board2" type="MeshInstance3D" parent="ExplanationBoard" unique_id=1968999524]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -1.65, 0, 0.45)
+mesh = SubResource("BoxMesh_oxwdp")
+
+[node name="Label3D" type="Label3D" parent="ExplanationBoard" unique_id=2019175968]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -1.65, 0, 0.5)
+text = "explain"
+font_size = 20
+
 [connection signal="button_pressed" from="NumberControls/Number/Increase" to="NumberControls/Number" method="_on_increase_button_pressed"]
 [connection signal="button_pressed" from="NumberControls/Number/Decrease" to="NumberControls/Number" method="_on_decrease_button_pressed"]
 [connection signal="button_pressed" from="BackButton" to="." method="_on_back_button_button_pressed"]
+[connection signal="button_pressed" from="ExplanationButton" to="." method="_on_explanation_button_button_pressed"]
