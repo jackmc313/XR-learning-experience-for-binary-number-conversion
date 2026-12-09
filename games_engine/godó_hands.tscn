@@ -136,20 +136,20 @@ _bundled = {
 "version": 3
 }
 
-[sub_resource type="QuadMesh" id="QuadMesh_p0aur"]
+[sub_resource type="QuadMesh" id="QuadMesh_sj5x8"]
 resource_local_to_scene = true
 size = Vector2(0.8, 0.65)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_3fldl"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_55g43"]
 viewport_path = NodePath("XROrigin3D/MenuPosition/Viewport2Din3D/Viewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6frgh"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_piwkw"]
 transparency = 1
 cull_mode = 2
-albedo_texture = SubResource("ViewportTexture_3fldl")
+albedo_texture = SubResource("ViewportTexture_55g43")
 texture_filter = 1
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_fmaia"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_p0aur"]
 resource_local_to_scene = true
 size = Vector3(0.8, 0.65, 0.02)
 
@@ -334,8 +334,8 @@ size = Vector2i(1000, 800)
 
 [node name="Screen" parent="XROrigin3D/MenuPosition/Viewport2Din3D" index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30249017, -0.8)
-mesh = SubResource("QuadMesh_p0aur")
-surface_material_override/0 = SubResource("StandardMaterial3D_6frgh")
+mesh = SubResource("QuadMesh_sj5x8")
+surface_material_override/0 = SubResource("StandardMaterial3D_piwkw")
 
 [node name="StaticBody3D" parent="XROrigin3D/MenuPosition/Viewport2Din3D" index="2"]
 screen_size = Vector2(0.8, 0.65)
@@ -343,7 +343,7 @@ viewport_size = Vector2(1000, 800)
 
 [node name="CollisionShape3D" parent="XROrigin3D/MenuPosition/Viewport2Din3D/StaticBody3D" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -0.8)
-shape = SubResource("BoxShape3D_fmaia")
+shape = SubResource("BoxShape3D_p0aur")
 
 [node name="ChallengeMode" parent="XROrigin3D/MenuPosition" unique_id=342496385 instance=ExtResource("17_riuxy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
