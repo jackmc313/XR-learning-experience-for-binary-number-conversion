@@ -4,44 +4,101 @@
 [ext_resource type="Script" uid="uid://b0cyf880mw56d" path="res://games_engine/number.gd" id="1_twdyv"]
 [ext_resource type="Script" uid="uid://c6h68g08qqhtx" path="res://games_engine/Keypad_button.gd" id="2_l1nau"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3vtq2"]
+albedo_color = Color(0.0627451, 0.105882354, 0.1882353, 1)
+metallic = 0.25
+roughness = 0.35
+
 [sub_resource type="BoxMesh" id="BoxMesh_u44x4"]
 size = Vector3(2.2, 1.8, 0.04)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tnsf8"]
+albedo_color = Color(0, 0.8509804, 1, 1)
+metallic = 0.2
+roughness = 0.3
+emission_enabled = true
+emission = Color(0, 0.8509804, 1, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_b3bof"]
+material = SubResource("StandardMaterial3D_tnsf8")
 size = Vector3(0.12, 0.12, 0.05)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oxwdp"]
 size = Vector3(0.12, 0.12, 0.05)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7587f"]
+albedo_color = Color(0, 0.8509804, 1, 1)
+metallic = 0.2
+roughness = 0.3
+emission_enabled = true
+emission = Color(0, 0.8509804, 1, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_grxrt"]
+material = SubResource("StandardMaterial3D_7587f")
 size = Vector3(0.12, 0.12, 0.05)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fom8w"]
 size = Vector3(0.12, 0.12, 0.05)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_donbi"]
+albedo_color = Color(0.09411765, 0.16862746, 0.27058825, 1)
+metallic = 0.2
+roughness = 0.35
+emission_enabled = true
+emission = Color(0.09411765, 0.16862746, 0.27058825, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_0nrlo"]
+material = SubResource("StandardMaterial3D_donbi")
 size = Vector3(0.4, 0.2, 0.05)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7hjky"]
 size = Vector3(0.4, 0.2, 0.05)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x06hs"]
+albedo_color = Color(0.09411765, 0.16862746, 0.27058825, 1)
+metallic = 0.2
+roughness = 0.35
+emission_enabled = true
+emission = Color(0.09411765, 0.16862746, 0.27058825, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_7hjky"]
+material = SubResource("StandardMaterial3D_x06hs")
 size = Vector3(0.45, 0.2, 0.04)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_iva2y"]
 size = Vector3(0.45, 0.2, 0.05)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2dqux"]
+albedo_color = Color(0.0627451, 0.105882354, 0.1882353, 1)
+metallic = 0.2
+roughness = 0.35
+emission_enabled = true
+emission = Color(0, 0.8509804, 1, 1)
+emission_energy_multiplier = 0.1
+
 [sub_resource type="BoxMesh" id="BoxMesh_oxwdp"]
+material = SubResource("StandardMaterial3D_2dqux")
 size = Vector3(1.4, 1.6, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dw3dd"]
+albedo_color = Color(0, 0.8509804, 1, 1)
+emission_enabled = true
+emission = Color(0, 0.8509804, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fom8w"]
+material = SubResource("StandardMaterial3D_dw3dd")
+size = Vector3(2.24, 1.84, 0.04)
 
 [node name="PracticeMode" type="Node3D" unique_id=1819433570]
 script = ExtResource("1_0nrlo")
 
 [node name="Board" type="MeshInstance3D" parent="." unique_id=1128604137]
+material_override = SubResource("StandardMaterial3D_3vtq2")
 mesh = SubResource("BoxMesh_u44x4")
 
 [node name="TitleLabel" type="Label3D" parent="." unique_id=361832645]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0.04)
+modulate = Color(0, 0.8509804, 1, 1)
 text = "Practice mode"
 
 [node name="ResultLabel" type="Label3D" parent="." unique_id=1716759469]
@@ -55,6 +112,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0.06)
 script = ExtResource("1_twdyv")
 
 [node name="NumberLabel2" type="Label3D" parent="NumberControls/Number" unique_id=2095532616]
+modulate = Color(0, 0.8509804, 1, 1)
 text = "0"
 
 [node name="Increase" type="StaticBody3D" parent="NumberControls/Number" unique_id=415841472]
@@ -121,7 +179,6 @@ text = "Explain"
 font_size = 25
 
 [node name="ExplanationBoard" type="Node3D" parent="." unique_id=1268120469]
-visible = false
 
 [node name="Board2" type="MeshInstance3D" parent="ExplanationBoard" unique_id=1968999524]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -1.65, 0, 0.45)
@@ -131,6 +188,10 @@ mesh = SubResource("BoxMesh_oxwdp")
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -1.65, 0, 0.5)
 text = "explain"
 font_size = 20
+
+[node name="BoardBorder" type="MeshInstance3D" parent="." unique_id=410774946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.03)
+mesh = SubResource("BoxMesh_fom8w")
 
 [connection signal="button_pressed" from="NumberControls/Number/Increase" to="NumberControls/Number" method="_on_increase_button_pressed"]
 [connection signal="button_pressed" from="NumberControls/Number/Decrease" to="NumberControls/Number" method="_on_decrease_button_pressed"]
