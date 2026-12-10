@@ -12,14 +12,16 @@ func _ready() -> void:
 	challenge_mode.visible = false
 	practice_mode.visible = false
 	$right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D/tip5/Poke/PokeBody.body_contact_start.connect(_on_poke_body_contact_start)
+	await get_tree().process_frame
+	await get_tree().process_frame
 	position_menu()
 	
 func position_menu() -> void:
 	var camera = $XRCamera3D
 	var menu_position = $MenuPosition
 
-	menu_position.global_position = camera.global_position + (-camera.global_basis.z * 1.5)
-	menu_position.global_position.y = camera.global_position.y
+	menu_position.global_position = camera.global_position + (-camera.global_basis.z * 0.4)
+	menu_position.global_position.y = camera.global_position.y - 0.6
 	menu_position.global_rotation.y = camera.global_rotation.y
 	
 func show_challenge_mode(conversion: String) -> void:
