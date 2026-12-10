@@ -3,49 +3,121 @@
 [ext_resource type="Script" uid="uid://dn4ld6x02tdq" path="res://games_engine/challenge_mode.gd" id="1_l1nau"]
 [ext_resource type="Script" uid="uid://c6h68g08qqhtx" path="res://games_engine/Keypad_button.gd" id="1_twdyv"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oxwdp"]
-albedo_color = Color(0.28235295, 0.93333334, 1, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0nrlo"]
+albedo_color = Color(0.0627451, 0.105882354, 0.1882353, 1)
+metallic = 0.25
+roughness = 0.35
+emission = Color(0, 0.8509804, 1, 1)
+emission_energy_multiplier = 0.2
 
 [sub_resource type="BoxMesh" id="BoxMesh_u44x4"]
-size = Vector3(1.6, 2.039331, 0.05)
+material = SubResource("StandardMaterial3D_0nrlo")
+size = Vector3(2, 2.039, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sv42k"]
+albedo_color = Color(0.09411765, 0.16862746, 0.27058825, 1)
+metallic = 0.3
+roughness = 0.3
+emission_enabled = true
+emission = Color(0, 0.8509804, 1, 1)
+emission_energy_multiplier = 0.1
 
 [sub_resource type="BoxMesh" id="BoxMesh_b3bof"]
+material = SubResource("StandardMaterial3D_sv42k")
 size = Vector3(0.7, 0.15, 0.03)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dw3dd"]
+albedo_color = Color(0, 0.8509804, 1, 1)
+metallic = 0.2
+roughness = 0.3
+emission_enabled = true
+emission = Color(0, 0.8509804, 1, 1)
+emission_energy_multiplier = 0.1
+
 [sub_resource type="BoxMesh" id="BoxMesh_oxwdp"]
+material = SubResource("StandardMaterial3D_dw3dd")
 size = Vector3(0.12, 0.12, 0.04)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_grxrt"]
 size = Vector3(0.12, 0.12, 0.05)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tnsf8"]
+albedo_color = Color(0.09411765, 0.16862746, 0.27058825, 1)
+metallic = 0.2
+roughness = 0.3
+
 [sub_resource type="BoxMesh" id="BoxMesh_3vtq2"]
+material = SubResource("StandardMaterial3D_tnsf8")
 size = Vector3(0.32, 0.12, 0.04)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3vtq2"]
 size = Vector3(0.32, 0.12, 0.05)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7587f"]
+albedo_color = Color(0.09411765, 0.16862746, 0.27058825, 1)
+metallic = 0.2
+roughness = 0.3
+
 [sub_resource type="BoxMesh" id="BoxMesh_mqwx1"]
+material = SubResource("StandardMaterial3D_7587f")
 size = Vector3(0.3, 0.12, 0.04)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mqwx1"]
 size = Vector3(0.3, 0.12, 0.05)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x06hs"]
+albedo_color = Color(0.09411765, 0.16862746, 0.27058825, 1)
+metallic = 0.2
+roughness = 0.3
+
 [sub_resource type="BoxMesh" id="BoxMesh_75a41"]
+material = SubResource("StandardMaterial3D_x06hs")
 size = Vector3(0.45, 0.15, 0.04)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_roi7d"]
 size = Vector3(0.45, 0.152, 0.05)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2dqux"]
+albedo_color = Color(0.09411765, 0.16862746, 0.27058825, 1)
+metallic = 0.2
+roughness = 0.3
+
 [sub_resource type="BoxMesh" id="BoxMesh_roi7d"]
+material = SubResource("StandardMaterial3D_2dqux")
 size = Vector3(0.3, 0.15, 0.05)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_n4rys"]
 size = Vector3(0.3, 0.15, 0.05)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fom8w"]
+albedo_color = Color(0, 0.8509804, 1, 1)
+emission_enabled = true
+emission = Color(0, 0.8509804, 1, 1)
+emission_energy_multiplier = 0.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_grxrt"]
+material = SubResource("StandardMaterial3D_fom8w")
+size = Vector3(2.08, 2.08, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q7wca"]
+albedo_color = Color(0.09411765, 0.16862746, 0.27058825, 1)
+metallic = 0.25
+roughness = 0.35
+emission_enabled = true
+emission = Color(0, 0.8509804, 1, 1)
+emission_energy_multiplier = 0.15
+
 [sub_resource type="BoxMesh" id="BoxMesh_n4rys"]
+material = SubResource("StandardMaterial3D_q7wca")
 size = Vector3(1.4, 1.6, 0.05)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dp5st"]
+albedo_color = Color(0.09411765, 0.16862746, 0.27058825, 1)
+metallic = 0.2
+roughness = 0.3
+
 [sub_resource type="BoxMesh" id="BoxMesh_15a3a"]
+material = SubResource("StandardMaterial3D_dp5st")
 size = Vector3(0.45, 0.2, 0.04)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_psie0"]
@@ -59,11 +131,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.6)
 
 [node name="Board" type="MeshInstance3D" parent="QuestionBoard" unique_id=1697669034]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15833728, 0)
-material_override = SubResource("StandardMaterial3D_oxwdp")
 mesh = SubResource("BoxMesh_u44x4")
 
 [node name="QuestionLabel" type="Label3D" parent="QuestionBoard" unique_id=156587197]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.04)
+modulate = Color(0, 0.8509804, 1, 1)
 text = "Question"
 
 [node name="AnswerPanel" type="MeshInstance3D" parent="QuestionBoard" unique_id=600803979]
@@ -371,6 +443,7 @@ font_size = 15
 
 [node name="ScoreLabel" type="Label3D" parent="QuestionBoard" unique_id=608401205]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.03)
+modulate = Color(0, 0.8509804, 1, 1)
 text = "Score:"
 font_size = 25
 
@@ -413,13 +486,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
 text = "Back"
 font_size = 20
 
+[node name="BoardBorder" type="MeshInstance3D" parent="QuestionBoard" unique_id=220582170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.158, -0.035)
+mesh = SubResource("BoxMesh_grxrt")
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=957060044]
 transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 1.7, 0)
 
 [node name="ExplanationBoard" type="Node3D" parent="." unique_id=1953838981]
-visible = false
 
-[node name="Board2" type="MeshInstance3D" parent="ExplanationBoard" unique_id=1650374999]
+[node name="Board" type="MeshInstance3D" parent="ExplanationBoard" unique_id=1650374999]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -1.65, 0, 0.45)
 mesh = SubResource("BoxMesh_n4rys")
 
