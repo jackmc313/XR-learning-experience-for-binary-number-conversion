@@ -8,6 +8,7 @@ extends XROrigin3D
 var selected_conversion: String = ""
 
 func _ready() -> void:
+	$SoundManager/BackgroundMusic.play()
 	menu.visible = true
 	challenge_mode.visible = false
 	practice_mode.visible = false
@@ -32,6 +33,7 @@ func show_challenge_mode(conversion: String) -> void:
 	print("Starting: ", selected_conversion)
 
 func show_menu() -> void:
+	$SoundManager/BackgroundMusic.play()
 	challenge_mode.set_interaction_enabled(false)
 	practice_mode.set_interaction_enabled(false)
 
@@ -40,6 +42,7 @@ func show_menu() -> void:
 	menu.visible = true
 	
 func show_game_mode(mode: String, conversion: String) -> void:
+	$SoundManager/BackgroundMusic.stop()
 	selected_conversion = conversion
 
 	menu.visible = false
@@ -66,3 +69,7 @@ func _on_poke_body_contact_start(body: Node3D) -> void:
 	if body.has_method("press"):
 		body.press()
 		print("Button poked: ", body.button_value)
+
+
+func _on_background_music_finished() -> void:
+	$SoundManager/BackgroundMusic.play()

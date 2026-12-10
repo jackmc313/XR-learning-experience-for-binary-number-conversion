@@ -22,6 +22,7 @@
 [ext_resource type="AudioStream" uid="uid://c62p1kljs4d64" path="res://assets/audio/button_click.mp3" id="20_sj5x8"]
 [ext_resource type="AudioStream" uid="uid://c7sb5e8umw24a" path="res://assets/audio/correct.mp3" id="21_55g43"]
 [ext_resource type="AudioStream" uid="uid://dyu8hcfy3khwe" path="res://assets/audio/WrongAnswer.mp3" id="22_piwkw"]
+[ext_resource type="AudioStream" uid="uid://c563gug5vk58r" path="res://assets/audio/background_music.wav" id="23_55g43"]
 
 [sub_resource type="Resource" id="Resource_c8e3v"]
 script = ExtResource("11_cvdvv")
@@ -364,6 +365,9 @@ stream = ExtResource("21_55g43")
 [node name="IncorrectSound" type="AudioStreamPlayer3D" parent="XROrigin3D/SoundManager" unique_id=1470532842]
 stream = ExtResource("22_piwkw")
 
+[node name="BackgroundMusic" type="AudioStreamPlayer3D" parent="XROrigin3D/SoundManager" unique_id=306797163]
+stream = ExtResource("23_55g43")
+
 [node name="start_passthrough" type="Node" parent="." unique_id=394152677]
 script = SubResource("GDScript_6uc5y")
 
@@ -388,6 +392,7 @@ environment = SubResource("Environment_c4jos")
 [connection signal="pose_started" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_started"]
 [connection signal="pose_ended" from="XROrigin3D/right/HandPoseDetector" to="XROrigin3D/right" method="_on_hand_pose_detector_pose_ended"]
 [connection signal="pose_started" from="XROrigin3D/right/HandPoseDetector" to="XROrigin3D/right" method="_on_hand_pose_detector_pose_started"]
+[connection signal="finished" from="XROrigin3D/SoundManager/BackgroundMusic" to="XROrigin3D" method="_on_background_music_finished"]
 
 [editable path="XROrigin3D/left/LeftHandHumanoid2"]
 [editable path="XROrigin3D/right/RightHandHumanoid2"]
