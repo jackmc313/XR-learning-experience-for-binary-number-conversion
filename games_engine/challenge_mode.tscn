@@ -42,6 +42,15 @@ size = Vector3(0.3, 0.15, 0.05)
 [sub_resource type="BoxShape3D" id="BoxShape3D_n4rys"]
 size = Vector3(0.3, 0.15, 0.05)
 
+[sub_resource type="BoxMesh" id="BoxMesh_n4rys"]
+size = Vector3(1.4, 1.6, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_15a3a"]
+size = Vector3(0.45, 0.2, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_psie0"]
+size = Vector3(0.45, 0.2, 0.05)
+
 [node name="ChallengeMode" type="Node3D" unique_id=342496385]
 script = ExtResource("1_l1nau")
 
@@ -407,6 +416,36 @@ font_size = 20
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=957060044]
 transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 1.7, 0)
 
+[node name="ExplanationBoard" type="Node3D" parent="." unique_id=1953838981]
+visible = false
+
+[node name="Board2" type="MeshInstance3D" parent="ExplanationBoard" unique_id=1650374999]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -1.65, 0, 0.45)
+mesh = SubResource("BoxMesh_n4rys")
+
+[node name="Label3D" type="Label3D" parent="ExplanationBoard" unique_id=92506921]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -1.65, 0, 0.5)
+text = "explain"
+font_size = 20
+
+[node name="ExplanationButton" type="StaticBody3D" parent="." unique_id=1517821360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.1, 0.04)
+script = ExtResource("1_twdyv")
+button_value = "EXPLAINATION"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ExplanationButton" unique_id=1864908662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0, 0)
+mesh = SubResource("BoxMesh_15a3a")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExplanationButton" unique_id=262976247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0, 0)
+shape = SubResource("BoxShape3D_psie0")
+
+[node name="Label3D" type="Label3D" parent="ExplanationButton" unique_id=182812487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0, 0.03)
+text = "Explain"
+font_size = 25
+
 [connection signal="button_pressed" from="QuestionBoard/Keypad/Buttons/Button1" to="." method="_on_button_1_button_pressed"]
 [connection signal="button_pressed" from="QuestionBoard/Keypad/Buttons/Button2" to="." method="_on_button_1_button_pressed"]
 [connection signal="button_pressed" from="QuestionBoard/Keypad/Buttons/Button3" to="." method="_on_button_1_button_pressed"]
@@ -427,3 +466,4 @@ transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49
 [connection signal="button_pressed" from="QuestionBoard/Keypad/SubmitButton" to="." method="_on_button_1_button_pressed"]
 [connection signal="button_pressed" from="QuestionBoard/NextQuestionButton" to="." method="_on_button_1_button_pressed"]
 [connection signal="button_pressed" from="QuestionBoard/BackButton" to="." method="_on_back_button_button_pressed"]
+[connection signal="button_pressed" from="ExplanationButton" to="." method="_on_explanation_button_button_pressed"]

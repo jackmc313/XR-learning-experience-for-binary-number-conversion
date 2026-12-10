@@ -24,6 +24,7 @@ func start_challenge(conversion: String) -> void:
 	selected_conversion = conversion
 	score = 0
 	questions_answered = 0
+	$ExplanationBoard.visible = false
 
 	$QuestionBoard/ScoreLabel.text = "Score: 0/0"
 	generate_question()
@@ -161,7 +162,9 @@ func set_interaction_enabled(enabled: bool) -> void:
 	$QuestionBoard/Keypad/ClearButton/CollisionShape3D.disabled = not enabled
 	$QuestionBoard/Keypad/SubmitButton/CollisionShape3D.disabled = not enabled
 	$QuestionBoard/NextQuestionButton/CollisionShape3D.disabled = not enabled
-	
+	$QuestionBoard/BackButton/CollisionShape3D.disabled = not enabled
+	$ExplanationButton/CollisionShape3D.disabled = not enabled
+
 func submit_answer() -> void:
 	if has_submitted or current_answer.is_empty():
 		return
@@ -185,3 +188,29 @@ func submit_answer() -> void:
 
 func _on_back_button_button_pressed(value: String) -> void:
 	get_tree().current_scene.get_node("XROrigin3D").show_menu()
+
+
+func _on_explanation_button_button_pressed(value: String) -> void:
+	$ExplanationBoard.visible = not $ExplanationBoard.visible
+
+	if not $ExplanationBoard.visible:
+		return
+
+	match selected_conversion:
+		"Binary to Decimal":
+			$ExplanationBoard/Label3D.text = "BINARY TO DECIMAL\n\nEach binary digit represents a power of 2.\n\nStarting from the right, the place values are 1, 2, 4, 8, 16, 32, 64 and 128.\n\nMultiply each digit by its place value, then add the results."
+
+		"Decimal to Binary":
+			$ExplanationBoard/Label3D.text = "DECIMAL TO BINARY\n\nDivide the decimal number by 2 repeatedly.\n\nRecord each remainder (0 or 1).\n\nRead the remainders from bottom to top to get the binary answer."
+
+		"Binary to Hexadecimal":
+			$ExplanationBoard/Label3D.text = "BINARY TO HEXADECIMAL\n\nSplit the binary number into groups of four bits, starting from the right.\n\nConvert each group into its hexadecimal digit.\n\nFor example, 1010 becomes A."
+
+		"Hexadecimal to Binary":
+			$ExplanationBoard/Label3D.text = "HEXADECIMAL TO BINARY\n\nConvert each hexadecimal digit into four binary bits.\n\nFor example, A becomes 1010 and 5 becomes 0101.\n\nJoin the groups together to get the binary answer."
+
+		"Decimal to Hexadecimal":
+			$ExplanationBoard/Label3D.text = "DECIMAL TO HEXADECIMAL\n\nDivide the decimal number by 16 repeatedly.\n\nRecord each remainder.\n\nRemainders 10 to 15 become A to F.\n\nRead the remainders from bottom to top."
+
+		"Hexadecimal to Decimal":
+			$ExplanationBoard/Label3D.text = "HEXADECIMAL TO DECIMAL\n\nEach hexadecimal digit represents a power of 16.\n\nStarting from the right, the place values are 1, 16, 256 and 4096.\n\nMultiply each digit by its place value, then add the results."

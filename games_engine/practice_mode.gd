@@ -5,7 +5,8 @@ var explanation_open: bool = false
 
 func start_practice(conversion: String) -> void:
 	selected_conversion = conversion
-
+	$ExplanationBoard.visible = false
+	
 	var number_node = $NumberControls/Number
 	number_node.current_value = 0
 
