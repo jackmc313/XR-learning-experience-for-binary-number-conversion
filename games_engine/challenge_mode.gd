@@ -147,7 +147,6 @@ func _on_button_1_button_pressed(value: String) -> void:
 		submit_answer()
 
 	elif value == "NEXT":
-		if has_submitted:
 			generate_question()
 
 	elif not has_submitted:
@@ -198,19 +197,19 @@ func _on_explanation_button_button_pressed(value: String) -> void:
 
 	match selected_conversion:
 		"Binary to Decimal":
-			$ExplanationBoard/Label3D.text = "BINARY TO DECIMAL\n\nEach binary digit represents a power of 2.\n\nStarting from the right, the place values are 1, 2, 4, 8, 16, 32, 64 and 128.\n\nMultiply each digit by its place value, then add the results."
+			$ExplanationBoard/Label3D.text = "BINARY TO DECIMAL\n\nBinary is base 2 and uses only 0 and 1.\n\nEach position represents a power of 2:\n128, 64, 32, 16, 8, 4, 2, 1.\n\nExample: 00000101\n4 + 1 = 5"
 
 		"Decimal to Binary":
-			$ExplanationBoard/Label3D.text = "DECIMAL TO BINARY\n\nDivide the decimal number by 2 repeatedly.\n\nRecord each remainder (0 or 1).\n\nRead the remainders from bottom to top to get the binary answer."
+			$ExplanationBoard/Label3D.text = "DECIMAL TO BINARY\n\nDecimal is base 10 (digits 0-9).\nBinary is base 2 (digits 0 and 1).\n\nDivide the number by 2 repeatedly.\nRecord the remainder and read it from bottom to top.\n\nExample: 5 = 101"
 
 		"Binary to Hexadecimal":
-			$ExplanationBoard/Label3D.text = "BINARY TO HEXADECIMAL\n\nSplit the binary number into groups of four bits, starting from the right.\n\nConvert each group into its hexadecimal digit.\n\nFor example, 1010 becomes A."
+			$ExplanationBoard/Label3D.text = "BINARY TO HEXADECIMAL\n\nHexadecimal is base 16.\nIt uses 0-9 and A-F.\nA-F represent values 10-15.\n\nSplit binary into groups of four bits.\nConvert each group into one hexadecimal digit.\n\nExample: 1010 = A"
 
 		"Hexadecimal to Binary":
-			$ExplanationBoard/Label3D.text = "HEXADECIMAL TO BINARY\n\nConvert each hexadecimal digit into four binary bits.\n\nFor example, A becomes 1010 and 5 becomes 0101.\n\nJoin the groups together to get the binary answer."
+			$ExplanationBoard/Label3D.text = "HEXADECIMAL TO BINARY\n\nHexadecimal uses 0-9 and A-F.\nA-F represent values 10-15.\n\nEach digit becomes 4 binary bits.\n\nExample: A5\nA (10) = 1010\n5 = 0101\n\nAnswer: 10100101"
 
 		"Decimal to Hexadecimal":
-			$ExplanationBoard/Label3D.text = "DECIMAL TO HEXADECIMAL\n\nDivide the decimal number by 16 repeatedly.\n\nRecord each remainder.\n\nRemainders 10 to 15 become A to F.\n\nRead the remainders from bottom to top."
+			$ExplanationBoard/Label3D.text = "DECIMAL TO HEXADECIMAL\n\nHexadecimal is base 16.\nIt uses 0-9 and A-F.\nA-F represent values 10-15.\n\nDivide the number by 16 repeatedly.\nRead the remainders from bottom to top.\n\nExample: 26 = 1A"
 
 		"Hexadecimal to Decimal":
-			$ExplanationBoard/Label3D.text = "HEXADECIMAL TO DECIMAL\n\nEach hexadecimal digit represents a power of 16.\n\nStarting from the right, the place values are 1, 16, 256 and 4096.\n\nMultiply each digit by its place value, then add the results."
+			$ExplanationBoard/Label3D.text = "HEXADECIMAL TO DECIMAL\n\nHexadecimal is base 16.\nEach position represents a power of 16.\n\nPlace values: 256, 16, 1.\n\nExample: 1A\n1 x 16 = 16\n10 x 1 = 10\nAnswer = 26"

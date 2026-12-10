@@ -23,7 +23,7 @@ func update_display() -> void:
 		"Binary":
 			digit_label.text = String.num_int64(current_value, 2).pad_zeros(8)
 		"Hexadecimal":
-			digit_label.text = String.num_int64(current_value, 16).to_upper().pad_zeros(2)
+			digit_label.text = String.num_int64(current_value, 16).to_upper()
 		_:
 			digit_label.text = str(current_value)
 
