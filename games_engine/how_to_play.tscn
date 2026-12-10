@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://c2646s7n7llxv"]
+
+[ext_resource type="Script" uid="uid://dftrth5rnpx56" path="res://games_engine/how_to_play.gd" id="1_1byvo"]
+
+[node name="HowToPlay" type="Control" unique_id=8567822]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1byvo")
+
+[node name="Panel" type="Panel" parent="." unique_id=1031221237]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=70680158]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="Panel/VBoxContainer" unique_id=2112422993]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "How to Play"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InstructionsLabel" type="Label" parent="Panel/VBoxContainer" unique_id=398094606]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 18
+text = "1. CHOOSE A MODE
+Practice lets you explore conversions at your own pace.
+Challenge tests your knowledge with random questions.
+
+2. CHOOSE A CONVERSION
+Choose between Binary, Decimal and Hexadecimal.
+
+3. USE HAND TRACKING
+Point your right index finger at a button and press to interact.
+
+4. PRACTICE MODE
+Use + and − to change the number.
+See the converted result update automatically.
+Use EXPLANATION to learn how the conversion works.
+
+5. CHALLENGE MODE
+Enter your answer using the keypad.
+Press SUBMIT to check or NEXT to skip.
+Use EXPLANATION for help with the questions."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Backbutton" type="Button" parent="Panel/VBoxContainer" unique_id=623260002]
+layout_mode = 2
+text = "Back to Menu"
+
+[connection signal="pressed" from="Panel/VBoxContainer/Backbutton" to="." method="_on_backbutton_pressed"]

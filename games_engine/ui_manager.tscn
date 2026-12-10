@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://xacirrwrsg2y" path="res://games_engine/ui_manager.gd" id="1_htqsu"]
 [ext_resource type="PackedScene" uid="uid://7w25lwfk61ab" path="res://games_engine/main_menu.tscn" id="2_nefga"]
 [ext_resource type="PackedScene" uid="uid://dmsmnjuwxao1b" path="res://games_engine/conversion_selection.tscn" id="3_c4r07"]
+[ext_resource type="PackedScene" uid="uid://c2646s7n7llxv" path="res://games_engine/how_to_play.tscn" id="4_nefga"]
 
 [node name="UiManager" type="Control" unique_id=289068437]
 layout_mode = 3
@@ -17,5 +18,9 @@ script = ExtResource("1_htqsu")
 layout_mode = 1
 
 [node name="ConversionSelection" parent="." unique_id=495948409 instance=ExtResource("3_c4r07")]
+visible = false
+layout_mode = 1
+
+[node name="HowToPlay" parent="." unique_id=8567822 instance=ExtResource("4_nefga")]
 visible = false
 layout_mode = 1
