@@ -14,7 +14,7 @@ func _ready() -> void:
 	practice_mode.visible = false
 	$right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D/tip5/Poke/PokeBody.body_contact_start.connect(_on_poke_body_contact_start)
 	await get_tree().process_frame
-	await get_tree().process_frame
+	await get_tree().process_frame #allows the app to load so right viewpoint can be set
 	position_menu()
 	
 func position_menu() -> void:
